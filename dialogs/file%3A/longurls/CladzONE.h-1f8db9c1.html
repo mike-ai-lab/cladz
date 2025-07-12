@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cladz - Advanced Cladding Layout Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .cladz-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .cladz-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .cladz-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 0;
+        }
+        
+        .cladz-version {
+            font-size: 12px;
+            color: #888;
+            margin: 5px 0 0 0;
+        }
+        
+        .cladz-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .cladz-section-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .cladz-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        
+        .cladz-label {
+            min-width: 120px;
+            font-size: 13px;
+            color: #555;
+        }
+        
+        .cladz-input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        .cladz-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .cladz-select {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            background: white;
+        }
+        
+        .cladz-checkbox {
+            margin-right: 8px;
+        }
+        
+        .cladz-radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .cladz-radio-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .cladz-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .cladz-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cladz-btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .cladz-btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-1px);
+        }
+        
+        .cladz-btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .cladz-btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+        
+        .cladz-btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .cladz-btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+        
+        .cladz-preset-controls {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        
+        .cladz-preset-btn {
+            padding: 4px 8px;
+            font-size: 11px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .cladz-preset-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .cladz-advanced {
+            background: #e8f4f8;
+            border-left-color: #17a2b8;
+        }
+        
+        .cladz-advanced .cladz-section-title {
+            color: #17a2b8;
+        }
+        
+        .cladz-tooltip {
+            position: relative;
+            cursor: help;
+        }
+        
+        .cladz-tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+        
+        .cladz-error {
+            border-color: #dc3545 !important;
+            background-color: #fff5f5;
+        }
+        
+        .cladz-validation-message {
+            color: #dc3545;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cladz-container">
+        <div class="cladz-header">
+            <h1 class="cladz-title">Cladz</h1>
+            <p class="cladz-version">Advanced Cladding Layout Generator</p>
+            <p class="cladz-version" id="cladz-version-tag">Loading...</p>
+        </div>
+
+        <!-- Basic Parameters Section -->
+        <div class="cladz-section">
+            <div class="cladz-section-title">Basic Parameters</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label2">Length (cm)</label>
+                <input type="text" class="cladz-input" id="cladz-input2" value="4.5" 
+                       data-tooltip="Element length in current model units">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label3">Height (cm)</label>
+                <input type="text" class="cladz-input" id="cladz-input3" value="1.0"
+                       data-tooltip="Element height in current model units">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label4">Thickness (cm)</label>
+                <input type="text" class="cladz-input" id="cladz-input4" value="0.02"
+                       data-tooltip="Element thickness (negative for inward)">
+            </div>
+        </div>
+
+        <!-- Joint Parameters Section -->
+        <div class="cladz-section">
+            <div class="cladz-section-title">Joint Settings</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label5">Joint Length</label>
+                <input type="text" class="cladz-input" id="cladz-input5" value="0.005"
+                       data-tooltip="Horizontal joint spacing">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label6">Joint Height</label>
+                <input type="text" class="cladz-input" id="cladz-input6" value="0.005"
+                       data-tooltip="Vertical joint spacing">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label7">Joint Depth</label>
+                <input type="text" class="cladz-input" id="cladz-input7" value="0.005"
+                       data-tooltip="Joint depth for 3D effect">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label8">Row Offset</label>
+                <input type="text" class="cladz-input" id="cladz-input8" value="1.5"
+                       data-tooltip="Horizontal offset between rows">
+            </div>
+        </div>
+
+        <!-- Material Section -->
+        <div class="cladz-section">
+            <div class="cladz-section-title">Material & Color</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label" id="cladz-label9">Color</label>
+                <input type="text" class="cladz-input" id="cladz-input9" value="Cladz-1"
+                       data-tooltip="Material name or RGB values (r,g,b)">
+            </div>
+        </div>
+
+        <!-- Randomization Section -->
+        <div class="cladz-section">
+            <div class="cladz-section-title">Randomization (0.0 - 1.0)</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Random Length</label>
+                <input type="text" class="cladz-input" id="cladz-inputrand2" value="0.0"
+                       data-tooltip="Length variation factor (0.0 = none, 1.0 = maximum)">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Random Height</label>
+                <input type="text" class="cladz-input" id="cladz-inputrand3" value="0.0"
+                       data-tooltip="Height variation factor">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Random Thickness</label>
+                <input type="text" class="cladz-input" id="cladz-inputrand4" value="0.0"
+                       data-tooltip="Thickness variation factor">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Random Color</label>
+                <input type="text" class="cladz-input" id="cladz-inputrand5" value="0.0"
+                       data-tooltip="Color variation factor">
+            </div>
+        </div>
+
+        <!-- Advanced Controls Section -->
+        <div class="cladz-section cladz-advanced">
+            <div class="cladz-section-title">Advanced Layout Controls</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Pattern Direction</label>
+                <select class="cladz-select" id="cladz-patternRotation">
+                    <option value="horizontal">Horizontal</option>
+                    <option value="vertical">Vertical</option>
+                </select>
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Start From</label>
+                <select class="cladz-select" id="cladz-startFrom">
+                    <option value="bottom">Bottom</option>
+                    <option value="top">Top</option>
+                </select>
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Start Position</label>
+                <div class="cladz-radio-group">
+                    <div class="cladz-radio-item">
+                        <input type="radio" name="cladz-startpoint" value="1" id="cladz-option1" checked>
+                        <label for="cladz-option1">Left</label>
+                    </div>
+                    <div class="cladz-radio-item">
+                        <input type="radio" name="cladz-startpoint" value="2" id="cladz-option2">
+                        <label for="cladz-option2">Center</label>
+                    </div>
+                    <div class="cladz-radio-item">
+                        <input type="radio" name="cladz-startpoint" value="3" id="cladz-option3">
+                        <label for="cladz-option3">Right</label>
+                    </div>
+                </div>
+                <input type="hidden" id="cladz-inputstartpoint" value="1">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">
+                    <input type="checkbox" class="cladz-checkbox" id="cladz-input10" value="false">
+                    Staggered Joints
+                </label>
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">
+                    <input type="checkbox" class="cladz-checkbox" id="cladz-forceFullRow" value="false">
+                    Force Full Rows
+                </label>
+            </div>
+        </div>
+
+        <!-- Offset Controls Section -->
+        <div class="cladz-section">
+            <div class="cladz-section-title">Position Offsets</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Layer Offset</label>
+                <input type="text" class="cladz-input" id="cladz-inputlayeroffset" value="0.0"
+                       data-tooltip="Z-axis offset for layering">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Height Offset</label>
+                <input type="text" class="cladz-input" id="cladz-inputheightoffset" value="0.0"
+                       data-tooltip="Vertical starting offset">
+            </div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Length Offset</label>
+                <input type="text" class="cladz-input" id="cladz-inputlengthoffset" value="0.0"
+                       data-tooltip="Horizontal starting offset">
+            </div>
+        </div>
+
+        <!-- Preset Management Section -->
+        <div class="cladz-section">
+            <div class="cladz-section-title">Preset Management</div>
+            
+            <div class="cladz-row">
+                <label class="cladz-label">Load Preset</label>
+                <div class="cladz-preset-controls">
+                    <select class="cladz-select" id="cladz-selectPreset" style="flex: 1;">
+                        <option value="">Select a preset...</option>
+                    </select>
+                    <button class="cladz-preset-btn" onclick="cladzSavePreset()">Save</button>
+                    <button class="cladz-preset-btn" onclick="cladzDeletePreset()">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="cladz-buttons">
+            <button class="cladz-btn cladz-btn-primary" onclick="cladzButtonClicked(1)">Apply</button>
+            <button class="cladz-btn cladz-btn-secondary" onclick="cladzButtonClicked(2)">OK</button>
+            <button class="cladz-btn cladz-btn-danger" onclick="cladzButtonClicked(3)">Cancel</button>
+        </div>
+    </div>
+
+    <script src="./js/app_cladz.js"></script>
+</body>
+</html>

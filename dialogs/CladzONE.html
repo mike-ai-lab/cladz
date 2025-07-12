@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cladz Layouts - Enhanced</title>
+<!-- Bootstrap CSS -->
+<link href="./dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Custom CSS -->
+<style>
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #f8f9fa;
+margin: 10px;
+}
+.container {
+max-width: 100%;
+padding: 0 15px;
+}
+.form-section {
+background: white;
+border-radius: 8px;
+padding: 20px;
+margin-bottom: 20px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.section-title {
+font-size: 1.1em;
+font-weight: 600;
+color: #495057;
+margin-bottom: 15px;
+border-bottom: 2px solid #e9ecef;
+padding-bottom: 8px;
+}
+.input-group-enhanced {
+margin-bottom: 15px;
+}
+.input-group-enhanced label {
+font-weight: 500;
+color: #495057;
+margin-bottom: 5px;
+display: block;
+}
+.input-row {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+.input-main {
+flex: 1;
+min-width: 120px;
+}
+.input-random {
+width: 80px;
+}
+.input-offset {
+width: 80px;
+}
+.btn-icon {
+width: 140px;
+text-align: left;
+}
+.advanced-controls {
+border-top: 1px solid #dee2e6;
+padding-top: 20px;
+margin-top: 20px;
+}
+.control-group {
+margin-bottom: 15px;
+}
+.control-group label {
+font-weight: 500;
+margin-bottom: 5px;
+display: block;
+}
+.radio-group {
+display: flex;
+gap: 5px;
+}
+.radio-group .btn {
+min-width: 40px;
+}
+.preset-controls {
+display: flex;
+gap: 10px;
+align-items: center;
+margin-bottom: 20px;
+}
+.preset-controls select {
+flex: 1;
+}
+.action-buttons {
+text-align: right;
+padding-top: 20px;
+border-top: 1px solid #dee2e6;
+}
+.action-buttons .btn {
+margin-left: 10px;
+}
+.help-text {
+font-size: 0.875em;
+color: #6c757d;
+margin-top: 5px;
+}
+.error {
+border-color: #dc3545 !important;
+box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+.validation-message {
+color: #dc3545;
+font-size: 0.875em;
+margin-top: 0.25rem;
+}
+@media (max-width: 576px) {
+.input-row {
+flex-direction: column;
+align-items: stretch;
+}
+.input-main, .input-random, .input-offset {
+width: 100%;
+}
+.radio-group {
+justify-content: center;
+}
+.action-buttons {
+text-align: center;
+}
+.action-buttons .btn {
+margin: 5px;
+display: block;
+width: 100%;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Preset Management -->
+<div class="form-section">
+<div class="section-title">
+<i class="glyphicon glyphicon-saved"></i> Presets
+</div>
+<div class="preset-controls">
+<select class="form-control" id="cladz-selectPreset" aria-label="Select preset">
+<option>Select a preset</option>
+</select>
+<button type="button" class="btn btn-success" onclick="cladzSavePreset()"
+title="Save current settings as preset" aria-label="Save preset">
+<span class="glyphicon glyphicon-plus"></span>
+</button>
+<button type="button" class="btn btn-danger" onclick="cladzDeletePreset()"
+title="Delete selected preset" aria-label="Delete preset">
+<span class="glyphicon glyphicon-trash"></span>
+</button>
+</div>
+</div>
+
+<!-- Basic Dimensions -->
+<div class="form-section">
+<div class="section-title">
+<i class="glyphicon glyphicon-resize-full"></i> Dimensions
+</div>
+
+<!-- Length -->
+<div class="input-group-enhanced">
+<label for="cladz-input2" id="cladz-label2">Length (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-resize-horizontal"></span> Length
+</button>
+<input type="text" class="form-control input-main" id="cladz-input2"
+placeholder="4.5" aria-describedby="length-help"
+title="Single value or semicolon-separated values (e.g., 4.5;3.0;5.5)">
+<label class="sr-only" for="cladz-inputrand2">Length randomization</label>
+<input type="text" class="form-control input-random" id="cladz-inputrand2"
+placeholder="0.0" title="Random factor (0.0 - 1.0)"
+aria-label="Length randomization factor">
+</div>
+<div class="help-text" id="length-help">
+Enter single value or multiple values separated by semicolons
+</div>
+</div>
+
+<!-- Height -->
+<div class="input-group-enhanced">
+<label for="cladz-input3" id="cladz-label3">Height (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-resize-vertical"></span> Height
+</button>
+<input type="text" class="form-control input-main" id="cladz-input3"
+placeholder="1.0" aria-describedby="height-help"
+title="Single value or semicolon-separated values">
+<input type="hidden" id="cladz-input3_storage" name="cladz-input3_storage">
+<label class="sr-only" for="cladz-inputrand3">Height randomization</label>
+<input type="text" class="form-control input-random" id="cladz-inputrand3"
+placeholder="0.0" title="Random factor (0.0 - 1.0)"
+aria-label="Height randomization factor">
+</div>
+<div class="help-text" id="height-help">
+Enter single value or multiple values separated by semicolons
+</div>
+</div>
+
+<!-- Thickness -->
+<div class="input-group-enhanced">
+<label for="cladz-input4" id="cladz-label4">Thickness (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-fullscreen"></span> Thickness
+</button>
+<input type="text" class="form-control input-main" id="cladz-input4"
+placeholder="0.02" aria-describedby="thickness-help">
+<label class="sr-only" for="cladz-inputrand4">Thickness randomization</label>
+<input type="text" class="form-control input-random" id="cladz-inputrand4"
+placeholder="0.0" title="Random factor (0.0 - 1.0)"
+aria-label="Thickness randomization factor">
+</div>
+<div class="help-text" id="thickness-help">
+Thickness of the cladding elements
+</div>
+</div>
+</div>
+
+<!-- Joints and Spacing -->
+<div class="form-section">
+<div class="section-title">
+<i class="glyphicon glyphicon-th"></i> Joints & Spacing
+</div>
+
+<!-- Joint Length -->
+<div class="input-group-enhanced">
+<label for="cladz-input5" id="cladz-label5">Joint Length (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-resize-horizontal"></span> Joint Length
+</button>
+<input type="text" class="form-control input-main" id="cladz-input5"
+placeholder="0.005" aria-describedby="joint-length-help">
+<label class="sr-only" for="cladz-inputlengthoffset">Length offset</label>
+<input type="text" class="form-control input-offset" id="cladz-inputlengthoffset"
+placeholder="0.0" title="Length offset" aria-label="Length offset">
+</div>
+<div class="help-text" id="joint-length-help">
+Horizontal spacing between elements
+</div>
+</div>
+
+<!-- Joint Height -->
+<div class="input-group-enhanced">
+<label for="cladz-input6" id="cladz-label6">Joint Height (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-resize-vertical"></span> Joint Height
+</button>
+<input type="text" class="form-control input-main" id="cladz-input6"
+placeholder="0.005" aria-describedby="joint-height-help">
+<label class="sr-only" for="cladz-inputheightoffset">Height offset</label>
+<input type="text" class="form-control input-offset" id="cladz-inputheightoffset"
+placeholder="0.0" title="Height offset" aria-label="Height offset">
+</div>
+<div class="help-text" id="joint-height-help">
+Vertical spacing between rows
+</div>
+</div>
+
+<!-- Joint Depth -->
+<div class="input-group-enhanced">
+<label for="cladz-input7" id="cladz-label7">Joint Depth (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-sort"></span> Joint Depth
+</button>
+<input type="text" class="form-control input-main" id="cladz-input7"
+placeholder="0.005" aria-describedby="joint-depth-help">
+<label class="sr-only" for="cladz-inputlayeroffset">Depth offset</label>
+<input type="text" class="form-control input-offset" id="cladz-inputlayeroffset"
+placeholder="0.0" title="Depth offset" aria-label="Depth offset">
+</div>
+<div class="help-text" id="joint-depth-help">
+Depth of joints between elements
+</div>
+</div>
+
+<!-- Row Offset -->
+<div class="input-group-enhanced">
+<label for="cladz-input8" id="cladz-label8">Row Offset (cm)</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-transfer"></span> Row Offset
+</button>
+<input type="text" class="form-control input-main" id="cladz-input8"
+placeholder="1.5" aria-describedby="row-offset-help">
+<!-- Start Position Radio Buttons -->
+<div class="radio-group" data-toggle="buttons" role="group" aria-label="Start position">
+<label class="btn btn-default active" id="cladz-labeloption1"
+title="Start from left" onclick="cladzSetRadioValue(1)">
+<input type="radio" name="cladz-options" id="cladz-option1" checked>
+<span class="glyphicon glyphicon-align-left"></span>
+</label>
+<label class="btn btn-default" id="cladz-labeloption2"
+title="Start from center" onclick="cladzSetRadioValue(2)">
+<input type="radio" name="cladz-options" id="cladz-option2">
+<span class="glyphicon glyphicon-align-center"></span>
+</label>
+<label class="btn btn-default" id="cladz-labeloption3"
+title="Start from right" onclick="cladzSetRadioValue(3)">
+<input type="radio" name="cladz-options" id="cladz-option3">
+<span class="glyphicon glyphicon-align-right"></span>
+</label>
+</div>
+</div>
+<div class="help-text" id="row-offset-help">
+Horizontal offset between rows for staggered pattern
+</div>
+</div>
+</div>
+
+<!-- Advanced Layout Controls -->
+<div class="form-section">
+<div class="section-title">
+<i class="glyphicon glyphicon-cog"></i> Advanced Layout Controls
+</div>
+<div class="row">
+<div class="col-md-6">
+<!-- Pattern Direction -->
+<div class="control-group">
+<label for="cladz-patternRotation">Pattern Direction:</label>
+<select class="form-control" id="cladz-patternRotation" aria-describedby="pattern-help">
+<option value="horizontal">Horizontal</option>
+<option value="vertical">Vertical</option>
+</select>
+<div class="help-text" id="pattern-help">
+Direction of the cladding pattern
+</div>
+</div>
+
+<!-- Start From -->
+<div class="control-group">
+<label for="cladz-startFrom">Start From:</label>
+<select class="form-control" id="cladz-startFrom" aria-describedby="start-help">
+<option value="bottom">Bottom</option>
+<option value="top">Top</option>
+</select>
+<div class="help-text" id="start-help">
+Starting edge for layout generation
+</div>
+</div>
+
+<!-- Force Full Row -->
+<div class="control-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" id="cladz-forceFullRow" value="false"
+onchange="this.value = this.checked;">
+Force Full Row as First Row
+</label>
+</div>
+<div class="help-text">
+Ensure the first row uses full-size elements
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<!-- Starting Row Height -->
+<div class="control-group">
+<label for="cladz-startRowHeight">Starting Row Height:</label>
+<select class="form-control" id="cladz-startRowHeight" aria-describedby="start-height-help">
+<option value="auto">Auto</option>
+</select>
+<div class="help-text" id="start-height-help">
+Height for the first row (auto uses default height)
+</div>
+</div>
+
+<!-- Last Row Placement -->
+<div class="control-group">
+<label for="cladz-lastRowPlacement">Last Row Placement:</label>
+<select class="form-control" id="cladz-lastRowPlacement" aria-describedby="last-row-help">
+<option value="cut">Cut to Face Bounds</option>
+<option value="full">Full Piece (may extend past face bounds)</option>
+</select>
+<div class="help-text" id="last-row-help">
+How to handle the last row if it doesn't fit completely
+</div>
+</div>
+
+<!-- Staggered Joints -->
+<div class="control-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" id="cladz-input10" value="false" onchange="cladzOnCheckChange()">
+<span id="cladz-label13">Staggered Joints</span>
+</label>
+</div>
+<div class="help-text">
+Enable staggered joint pattern for more realistic appearance
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Material Settings -->
+<div class="form-section">
+<div class="section-title">
+<i class="glyphicon glyphicon-tint"></i> Material Settings
+</div>
+<div class="input-group-enhanced">
+<label for="cladz-input9" id="cladz-label9">Material Name</label>
+<div class="input-row">
+<button class="btn btn-info btn-icon" type="button" disabled>
+<span class="glyphicon glyphicon-tint"></span> Material
+</button>
+<input type="text" class="form-control input-main" id="cladz-input9"
+placeholder="Cladz-1" aria-describedby="material-help">
+<label class="sr-only" for="cladz-inputrand5">Color randomization</label>
+<input type="text" class="form-control input-random" id="cladz-inputrand5"
+placeholder="0.0" title="Number of colors (>2.0) + Random factor (0.0-1.0)"
+aria-label="Color randomization factor">
+</div>
+<div class="help-text" id="material-help">
+Material name or RGB values (e.g., "122,250,0" or "Wood-Pine")
+</div>
+</div>
+</div>
+
+<!-- Action Buttons -->
+<div class="action-buttons">
+<button type="button" class="btn btn-primary" onclick="cladzButtonClicked(1)"
+title="Apply settings and generate layout">
+<span class="glyphicon glyphicon-cog"></span>
+<span id="cladz-label10">Apply</span>
+</button>
+<button type="button" class="btn btn-success" onclick="cladzButtonClicked(2)"
+title="Apply settings and close dialog">
+<span class="glyphicon glyphicon-ok"></span>
+<span id="cladz-label11">OK</span>
+</button>
+<button type="button" class="btn btn-default" onclick="cladzButtonClicked(3)"
+title="Cancel and close dialog">
+<span class="glyphicon glyphicon-remove"></span>
+<span id="cladz-label12">Cancel</span>
+</button>
+</div>
+
+<!-- Hidden inputs -->
+<input type="hidden" id="cladz-inputstartpoint" value="1">
+<input type="hidden" id="cladz-inputradiohidden" value="1">
+<input type="hidden" id="cladz-version-tag" value="Loading...">
+
+</div>
+
+<!-- Scripts -->
+<script src="./js/jquery.min.js"></script>
+<script src="./dist/js/bootstrap.min.js"></script>
+<script src="./js/app_cladz.js"></script>
+<script>
+// Additional initialization and helper functions
+
+// Preset management functions
+function cladzClearPresetOption() {
+const selectElement = document.getElementById("cladz-selectPreset");
+if (selectElement) {
+selectElement.innerHTML = '<option>Select a preset</option>';
+}
+}
+
+function cladzAddPresetOption(presetName) {
+const selectElement = document.getElementById("cladz-selectPreset");
+if (selectElement) {
+const option = new Option(presetName, presetName);
+selectElement.add(option);
+}
+}
+
+function cladzSavePreset() {
+console.log('[Cladz] Saving current preset');
+try {
+if (typeof sketchup !== 'undefined') {
+sketchup.cladz_savepreset('true');
+} else {
+window.location.href = 'skp:cladz_savepreset@true';
+}
+} catch (error) {
+console.error('[Cladz] Error saving preset:', error);
+window.location.href = 'skp:cladz_savepreset@true';
+}
+}
+
+function cladzDeletePreset() {
+const selectElement = document.getElementById('cladz-selectPreset');
+const presetName = selectElement ? selectElement.value : '';
+
+if (!presetName || presetName === '' || presetName === 'Select a preset') {
+alert('Please select a preset to delete.');
+return;
+}
+
+if (confirm('Are you sure you want to delete the preset "' + presetName + '"?')) {
+console.log('[Cladz] Deleting preset:', presetName);
+try {
+if (typeof sketchup !== 'undefined') {
+sketchup.cladz_deletepreset(presetName);
+} else {
+window.location.href = 'skp:cladz_deletepreset@' + presetName;
+}
+} catch (error) {
+console.error('[Cladz] Error deleting preset:', error);
+window.location.href = 'skp:cladz_deletepreset@' + presetName;
+}
+}
+}
+
+function cladzSetPreset(presetName) {
+const selectElement = document.getElementById('cladz-selectPreset');
+if (selectElement) {
+selectElement.value = presetName;
+}
+}
+
+// Checkbox change handler
+function cladzOnCheckChange() {
+const checkbox = document.getElementById("cladz-input10");
+if (checkbox) {
+checkbox.value = checkbox.checked ? "true" : "false";
+}
+}
+
+// Enhanced enter key handling
+function cladzSubmitEnter(field, event) {
+if (event.keyCode === 13) {
+event.preventDefault();
+cladzButtonClicked(1); // Apply
+return false;
+}
+return true;
+}
+
+// Radio button handler
+function cladzSetRadioValue(value) {
+const hiddenInput = document.getElementById("cladz-inputstartpoint");
+const radioHidden = document.getElementById("cladz-inputradiohidden");
+if (hiddenInput) hiddenInput.value = value;
+if (radioHidden) radioHidden.value = value;
+
+// Update button states
+['cladz-labeloption1', 'cladz-labeloption2', 'cladz-labeloption3'].forEach((id, index) => {
+const label = document.getElementById(id);
+if (label) {
+if (index + 1 === value) {
+label.classList.add('active');
+} else {
+label.classList.remove('active');
+}
+}
+});
+}
+
+// Button click handler
+function cladzButtonClicked(flag) {
+console.log('[Cladz] Button clicked:', flag);
+
+// Validate inputs before proceeding
+if (flag === 1 || flag === 2) { // Apply or OK
+if (!cladzValidateAllInputs()) {
+alert('Please correct the validation errors before proceeding.');
+return;
+}
+}
+
+try {
+if (typeof sketchup !== 'undefined') {
+sketchup.cladz_calcul(flag);
+} else {
+window.location.href = 'skp:cladz_calcul@' + flag;
+}
+} catch (error) {
+console.error('[Cladz] Error calling Ruby backend:', error);
+window.location.href = 'skp:cladz_calcul@' + flag;
+}
+}
+
+// Input validation
+function cladzValidateAllInputs() {
+let isValid = true;
+const inputs = document.querySelectorAll('.form-control');
+
+inputs.forEach(function(input) {
+if (input.type === 'text' && input.id.includes('input')) {
+const value = parseFloat(input.value);
+if (isNaN(value) && input.value !== '') {
+input.classList.add('error');
+isValid = false;
+} else {
+input.classList.remove('error');
+}
+}
+});
+
+return isValid;
+}
+
+// Compute function for Ruby callbacks
+function cladzCompute() {
+console.log('[Cladz] Compute function called from Ruby');
+}
+
+// Message handler for Ruby communication
+function cladzMessageFromSketchUp(msg) {
+console.log('[Cladz] Message from SketchUp:', msg);
+}
+
+// Legacy function aliases for Ruby compatibility
+function setValue(paramString) { cladzSetValue(paramString); }
+function setLabel(paramString) { cladzSetLabel(paramString); }
+function compute() { cladzCompute(); }
+function clearPresetOption() { cladzClearPresetOption(); }
+function addPresetOption(presetName) { cladzAddPresetOption(presetName); }
+function setPreset(presetName) { cladzSetPreset(presetName); }
+
+// Value setting functions (called from Ruby)
+function cladzSetValue(paramString) {
+const parts = paramString.split(';');
+if (parts.length >= 2) {
+const id = parts[0];
+const value = parts[1];
+
+const element = document.getElementById(id);
+if (element) {
+if (element.type === 'checkbox') {
+element.checked = (value === 'true');
+element.value = value;
+} else {
+element.value = value;
+}
+console.log('[Cladz] Set value for', id, ':', value);
+} else {
+console.warn('[Cladz] Element not found:', id);
+}
+}
+}
+
+function cladzSetLabel(paramString) {
+const parts = paramString.split(';');
+if (parts.length >= 2) {
+const id = parts[0];
+const label = parts[1];
+
+const element = document.getElementById(id);
+if (element) {
+element.textContent = label;
+console.log('[Cladz] Set label for', id, ':', label);
+} else {
+console.warn('[Cladz] Label element not found:', id);
+}
+}
+}
+
+// Initialize dialog when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+console.log('[Cladz] Enhanced dialog initializing at ' + new Date().toLocaleTimeString());
+
+// Set default values
+document.getElementById('cladz-input2').value = '4.5';
+document.getElementById('cladz-input3').value = '1.0';
+document.getElementById('cladz-input4').value = '0.02';
+document.getElementById('cladz-input5').value = '0.005';
+document.getElementById('cladz-input6').value = '0.005';
+document.getElementById('cladz-input7').value = '0.005';
+document.getElementById('cladz-input8').value = '1.5';
+document.getElementById('cladz-input9').value = 'Cladz-1';
+
+// Set default randomization values
+document.getElementById('cladz-inputrand2').value = '0.0';
+document.getElementById('cladz-inputrand3').value = '0.0';
+document.getElementById('cladz-inputrand4').value = '0.0';
+document.getElementById('cladz-inputrand5').value = '0.0';
+
+// Set default offset values
+document.getElementById('cladz-inputlengthoffset').value = '0.0';
+document.getElementById('cladz-inputheightoffset').value = '0.0';
+document.getElementById('cladz-inputlayeroffset').value = '0.0';
+
+// Initialize Start Row Height system
+// cladzInitializeStartRowHeightSystem(); // Disabled
+
+// Add event listeners for preset selection
+const presetSelect = document.getElementById('cladz-selectPreset');
+if (presetSelect) {
+presetSelect.addEventListener('change', function() {
+const presetName = this.value;
+if (presetName && presetName !== 'Select a preset') {
+console.log('[Cladz] Loading preset:', presetName);
+try {
+if (typeof sketchup !== 'undefined') {
+sketchup.cladz_selectpreset(presetName);
+} else {
+window.location.href = 'skp:cladz_selectpreset@' + presetName;
+}
+} catch (error) {
+console.error('[Cladz] Error loading preset:', error);
+window.location.href = 'skp:cladz_selectpreset@' + presetName;
+}
+}
+});
+}
+
+// Add enter key handling to inputs
+const inputs = document.querySelectorAll('.form-control');
+inputs.forEach(function(input) {
+input.addEventListener('keypress', function(e) {
+if (e.which === 13) {
+e.preventDefault();
+cladzButtonClicked(1); // Apply
+}
+});
+});
+
+// Focus first input
+document.getElementById('cladz-input2').focus();
+
+console.log('[Cladz] Enhanced dialog initialized successfully');
+});
+
+// Initialize tooltips and other Bootstrap components if jQuery is available
+if (typeof $ !== 'undefined') {
+$(document).ready(function() {
+// Initialize tooltips
+$('[title]').tooltip();
+// Initialize popovers if any
+$('[data-toggle="popover"]').popover();
+console.log('[Cladz] Bootstrap components initialized');
+});
+}
+</script>
+</body>
+</html>

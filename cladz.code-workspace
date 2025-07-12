@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../../../../../Documents/SketchUp Extensions/Oob-layouts"
+		}
+	],
+	"settings": {
+		"codium.codeCompletion.enable": true
+	}
+}
