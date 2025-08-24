@@ -1,0 +1,1028 @@
+# FINAL FEATURES - Apple-style minimal design with all requested features
+# Multi-values working, adding: Manual units, Starting points, Start row height
+
+puts "Loading FINAL FEATURES with Apple-style design..."
+
+# Load base
+load File.join(File.dirname(__FILE__), '..', 'cladzfinal', 'cladzfinal_core_v8_ultimate.rb')
+
+module BR_CLADZFINAL
+  
+  # NEW: Manual unit selection and starting point control
+  @@manual_unit = "auto"  # auto, mm, cm, m, inches, feet
+  @@layout_start_direction = "center"  # center, left, right, top, bottom, top_left, top_right, bottom_left, bottom_right
+  @@start_row_height_index = 0  # Index for starting height in multi-value heights
+  
+  # FIXED: Multi-value parsing
+  def self.parse_multi_values(value_string)
+    return [] if value_string.nil? || value_string.strip.empty?
+    
+    cleaned = value_string.to_s.strip
+    
+    if cleaned.include?(';')
+      values = cleaned.split(';').map { |v| v.strip.to_f }.select { |v| v > 0 }
+      values
+    else
+      single_val = cleaned.to_f
+      single_val > 0 ? [single_val] : []
+    end
+  end
+  
+  # NEW: Get effective unit (manual override or auto-detect)
+  def self.get_effective_unit
+    if @@manual_unit == "auto"
+      get_unit_name
+    else
+      @@manual_unit
+    end
+  end
+  
+  # NEW: Get effective unit conversion
+  def self.get_effective_unit_conversion
+    unit = get_effective_unit
+    case unit
+    when "mm"
+      0.1/2.54
+    when "cm"
+      1.0/2.54
+    when "m"
+      100.0/2.54
+    when "feet"
+      12.0
+    when "inches"
+      1.0
+    else
+      get_unit_conversion
+    end
+  end
+  
+  # NEW: Calculate starting position based on direction
+  def self.calculate_start_position_by_direction(cutting_bounds, total_width, total_height)
+    case @@layout_start_direction
+    when "top_left"
+      [cutting_bounds.min.x, cutting_bounds.max.y - total_height]
+    when "top"
+      [cutting_bounds.min.x + (cutting_bounds.max.x - cutting_bounds.min.x - total_width) / 2.0, cutting_bounds.max.y - total_height]
+    when "top_right"
+      [cutting_bounds.max.x - total_width, cutting_bounds.max.y - total_height]
+    when "left"
+      [cutting_bounds.min.x, cutting_bounds.min.y + (cutting_bounds.max.y - cutting_bounds.min.y - total_height) / 2.0]
+    when "center"
+      [cutting_bounds.min.x + (cutting_bounds.max.x - cutting_bounds.min.x - total_width) / 2.0, 
+       cutting_bounds.min.y + (cutting_bounds.max.y - cutting_bounds.min.y - total_height) / 2.0]
+    when "right"
+      [cutting_bounds.max.x - total_width, cutting_bounds.min.y + (cutting_bounds.max.y - cutting_bounds.min.y - total_height) / 2.0]
+    when "bottom_left"
+      [cutting_bounds.min.x, cutting_bounds.min.y]
+    when "bottom"
+      [cutting_bounds.min.x + (cutting_bounds.max.x - cutting_bounds.min.x - total_width) / 2.0, cutting_bounds.min.y]
+    when "bottom_right"
+      [cutting_bounds.max.x - total_width, cutting_bounds.min.y]
+    else
+      # Default center
+      [cutting_bounds.min.x + (cutting_bounds.max.x - cutting_bounds.min.x - total_width) / 2.0, 
+       cutting_bounds.min.y + (cutting_bounds.max.y - cutting_bounds.min.y - total_height) / 2.0]
+    end
+  end
+  
+  # NEW: Get height values starting from specified index
+  def self.get_height_values_with_start_index(height_values, start_index)
+    return height_values if height_values.length <= 1 || start_index == 0
+    
+    # Rotate array to start from specified index
+    rotated = height_values[start_index..-1] + height_values[0...start_index]
+    puts "[FINAL] Height rotation: #{height_values.join(';')} → #{rotated.join(';')} (start: #{start_index})"
+    rotated
+  end
+  
+  # ENHANCED: Create layout with all new features
+  def self.create_layout(face_position, redo_mode = 0, options = {})
+    return 0 unless face_position && face_position.face
+    
+    is_preview = options[:preview] || false
+    
+    begin
+      model = Sketchup.active_model
+      
+      # Get active context
+      active_entities, context_name = get_active_context
+      
+      if is_preview
+        puts "[FINAL] Creating preview in #{context_name}..."
+        remove_preview
+      else
+        model.start_operation("CladzFinal FINAL Layout", true)
+        puts "[FINAL] Creating layout in #{context_name}..."
+        remove_preview
+      end
+      
+      # Use effective unit (manual or auto)
+      unit_conversion = get_effective_unit_conversion
+      unit_name = get_effective_unit
+      
+      # Parse multi-values
+      length_values = parse_multi_values(@@length.to_s)
+      height_values = parse_multi_values(@@height.to_s)
+      
+      # Safe defaults
+      if length_values.empty?
+        case unit_name
+        when "mm"
+          length_values = [600.0]
+        when "cm"
+          length_values = [60.0]
+        when "m"
+          length_values = [0.6]
+        else
+          length_values = [24.0]
+        end
+      end
+      
+      if height_values.empty?
+        case unit_name
+        when "mm"
+          height_values = [300.0]
+        when "cm"
+          height_values = [30.0]
+        when "m"
+          height_values = [0.3]
+        else
+          height_values = [12.0]
+        end
+      end
+      
+      # NEW: Apply start row height rotation
+      height_values = get_height_values_with_start_index(height_values, @@start_row_height_index)
+      
+      puts "[FINAL] Using lengths: #{length_values.map{|v| v.round(1)}.join(';')} #{unit_name}"
+      puts "[FINAL] Using heights: #{height_values.map{|v| v.round(1)}.join(';')} #{unit_name}"
+      puts "[FINAL] Start direction: #{@@layout_start_direction}"
+      
+      # Convert to SketchUp units
+      thickness_su = @@thickness * unit_conversion
+      joint_length_su = @@joint_length * unit_conversion
+      joint_width_su = @@joint_width * unit_conversion
+      
+      # Size validation
+      avg_length = length_values.sum / length_values.length
+      avg_height = height_values.sum / height_values.length
+      avg_length_su = avg_length * unit_conversion
+      avg_height_su = avg_height * unit_conversion
+      
+      min_size_su = case unit_name
+      when "mm"
+        50.0 * unit_conversion
+      when "cm"
+        5.0 * unit_conversion
+      when "m"
+        0.05 * unit_conversion
+      else
+        2.0 * unit_conversion
+      end
+      
+      if avg_length_su < min_size_su || avg_height_su < min_size_su
+        error_msg = "Elements too small!\n\n" +
+                   "Size: #{avg_length.round(1)} × #{avg_height.round(1)} #{unit_name}\n" +
+                   "Minimum: #{(min_size_su/unit_conversion).round(1)} #{unit_name}"
+        
+        if !is_preview
+          UI.messagebox(error_msg)
+          model.abort_operation
+        end
+        return 0
+      end
+      
+      face = face_position.face
+      original_bounds = face.bounds
+      extended_bounds = calculate_extended_bounds(original_bounds, unit_conversion)
+      
+      cutting_bounds = if @@extension_uniform == 0.0 && @@extension_top == 0.0 && 
+                          @@extension_right == 0.0 && @@extension_bottom == 0.0 && @@extension_left == 0.0
+                         original_bounds
+                       else
+                         extended_bounds
+                       end
+      
+      layout_width = cutting_bounds.max.x - cutting_bounds.min.x
+      layout_height = cutting_bounds.max.y - cutting_bounds.min.y
+      
+      elements_x = ((layout_width + joint_length_su) / (avg_length_su + joint_length_su)).ceil + 1
+      elements_y = ((layout_height + joint_width_su) / (avg_height_su + joint_width_su)).ceil + 1
+      
+      # Performance limits
+      elements_x = [elements_x, 50].min
+      elements_y = [elements_y, 50].min
+      
+      estimated_elements = elements_x * elements_y
+      
+      if estimated_elements > 500
+        if !is_preview
+          result = UI.messagebox("Will create #{estimated_elements} elements. Continue?", MB_YESNO)
+          if result != 6
+            model.abort_operation
+            return 0
+          end
+        end
+      end
+      
+      # NEW: Calculate starting position based on direction
+      total_layout_width = elements_x * avg_length_su + (elements_x - 1) * joint_length_su
+      total_layout_height = elements_y * avg_height_su + (elements_y - 1) * joint_width_su
+      
+      start_x, start_y = calculate_start_position_by_direction(cutting_bounds, total_layout_width, total_layout_height)
+      
+      puts "[FINAL] Setup: #{elements_x}×#{elements_y} elements from #{@@layout_start_direction}"
+      
+      # Create materials
+      materials = create_materials(@@color_name)
+      base_material = materials.first
+      
+      # Create main group
+      if is_preview
+        main_group = active_entities.add_group
+        main_group.name = "CladzFinal FINAL Preview"
+        @@preview_group = main_group
+      else
+        main_group = active_entities.add_group
+        main_group.name = "CladzFinal FINAL Layout"
+      end
+      
+      # Generate layout
+      element_count = 0
+      trimmed_count = 0
+      
+      pos_y = start_y
+      
+      for row in 0...elements_y
+        break if element_count >= 500
+        
+        # Use rotated height values
+        current_height = height_values[row % height_values.length]
+        current_height_su = current_height * unit_conversion
+        
+        pattern_offset = case @@pattern_type
+        when "running_bond"
+          (row % 2) * (avg_length_su + joint_length_su) * 0.5
+        when "stack_bond"
+          0.0
+        else
+          (row % 2) * (avg_length_su + joint_length_su) * 0.5
+        end
+        
+        pos_x = start_x + pattern_offset
+        
+        for col in 0...elements_x
+          break if element_count >= 500
+          
+          current_length = length_values[col % length_values.length]
+          current_length_su = current_length * unit_conversion
+          
+          element_right = pos_x + current_length_su
+          element_top = pos_y + current_height_su
+          
+          # Calculate intersection
+          intersect_left = [pos_x, cutting_bounds.min.x].max
+          intersect_right = [element_right, cutting_bounds.max.x].min
+          intersect_bottom = [pos_y, cutting_bounds.min.y].max
+          intersect_top = [element_top, cutting_bounds.max.y].min
+          
+          if intersect_left < intersect_right && intersect_bottom < intersect_top
+            trimmed_width = intersect_right - intersect_left
+            trimmed_height = intersect_top - intersect_bottom
+            
+            if trimmed_width > 0.001 && trimmed_height > 0.001
+              points = [
+                Geom::Point3d.new(intersect_left, intersect_bottom, 0),
+                Geom::Point3d.new(intersect_right, intersect_bottom, 0),
+                Geom::Point3d.new(intersect_right, intersect_top, 0),
+                Geom::Point3d.new(intersect_left, intersect_top, 0)
+              ]
+              
+              begin
+                face_element = main_group.entities.add_face(points)
+                if face_element
+                  face_element.material = base_material
+                  face_element.back_material = base_material
+                  
+                  if thickness_su > 0.001
+                    begin
+                      face_element.pushpull(-thickness_su.abs)
+                    rescue => e
+                      puts "[FINAL] Could not add thickness: #{e.message}"
+                    end
+                  end
+                  
+                  element_count += 1
+                  
+                  if trimmed_width < current_length_su - 0.001 || trimmed_height < current_height_su - 0.001
+                    trimmed_count += 1
+                  end
+                end
+              rescue => e
+                puts "[FINAL] Could not create element: #{e.message}"
+              end
+            end
+          end
+          
+          pos_x += current_length_su + joint_length_su
+        end
+        
+        pos_y += current_height_su + joint_width_su
+      end
+      
+      if !is_preview
+        model.commit_operation
+        puts "[FINAL] Layout completed: #{element_count} elements (#{trimmed_count} trimmed)"
+      else
+        puts "[FINAL] Preview completed: #{element_count} elements (#{trimmed_count} trimmed)"
+      end
+      
+      puts "[FINAL] ✅ SUCCESS: #{element_count} elements with all features!"
+      return 1
+      
+    rescue => e
+      puts "[FINAL] ERROR: #{e.message}"
+      puts e.backtrace
+      if !is_preview
+        model.abort_operation if model
+      end
+      return 0
+    end
+  end
+  
+  # ENHANCED: Display dialog with Apple-style minimal design
+  def self.display_dialog(face_position, redo_mode = 0)
+    @@current_face_position = face_position
+    
+    timestamp = Time.now.strftime("%H:%M:%S")
+    
+    # Create HTML dialog
+    dialog_options = {
+      :dialog_title => "CladzFinal FINAL #{timestamp}",
+      :preferences_key => "CladzFinalLayout",
+      :scrollable => false,
+      :resizable => true,
+      :width => 480,
+      :height => 720,
+      :left => 200,
+      :top => 100,
+      :min_width => 400,
+      :min_height => 600,
+      :style => UI::HtmlDialog::STYLE_DIALOG
+    }
+    
+    @@current_dialog = UI::HtmlDialog.new(dialog_options)
+    
+    # Create Apple-style minimal HTML
+    html_content = create_apple_style_dialog(timestamp)
+    @@current_dialog.set_html(html_content)
+    
+    # Setup callbacks
+    setup_dialog_callbacks(@@current_dialog, face_position, redo_mode)
+    
+    # Show dialog
+    @@current_dialog.show
+    
+    puts "[FINAL] Apple-style dialog displayed: #{timestamp}"
+  end
+  
+  # NEW: Create Apple-style minimal dialog
+  def self.create_apple_style_dialog(timestamp)
+    effective_unit = get_effective_unit
+    
+    html = <<~HTML
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>CladzFinal FINAL</title>
+        <style>
+          :root {
+            --bg-light: #ffffff;
+            --bg-dark: #1c1c1e;
+            --surface-light: #f2f2f7;
+            --surface-dark: #2c2c2e;
+            --text-light: #000000;
+            --text-dark: #ffffff;
+            --text-secondary-light: #6d6d70;
+            --text-secondary-dark: #98989d;
+            --accent: #007aff;
+            --accent-hover: #0056cc;
+            --border-light: #d1d1d6;
+            --border-dark: #38383a;
+          }
+          
+          [data-theme="light"] {
+            --bg: var(--bg-light);
+            --surface: var(--surface-light);
+            --text: var(--text-light);
+            --text-secondary: var(--text-secondary-light);
+            --border: var(--border-light);
+          }
+          
+          [data-theme="dark"] {
+            --bg: var(--bg-dark);
+            --surface: var(--surface-dark);
+            --text: var(--text-dark);
+            --text-secondary: var(--text-secondary-dark);
+            --border: var(--border-dark);
+          }
+          
+          * { box-sizing: border-box; margin: 0; padding: 0; }
+          
+          body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 16px;
+            transition: all 0.2s ease;
+          }
+          
+          .container {
+            max-width: 440px;
+            margin: 0 auto;
+          }
+          
+          .header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+          }
+          
+          .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+          }
+          
+          .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+          }
+          
+          .theme-toggle {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+          }
+          
+          .theme-toggle:hover {
+            background: var(--accent);
+            color: white;
+          }
+          
+          .section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+          }
+          
+          .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+          }
+          
+          .form-group {
+            margin-bottom: 12px;
+          }
+          
+          .label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--text);
+          }
+          
+          .input, .select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            transition: all 0.2s ease;
+          }
+          
+          .input:focus, .select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+          }
+          
+          .input-group {
+            display: flex;
+            gap: 8px;
+          }
+          
+          .input-group .input {
+            flex: 1;
+          }
+          
+          .unit-display {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            min-width: 50px;
+            text-align: center;
+          }
+          
+          .hint {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+          }
+          
+          .row {
+            display: flex;
+            gap: 12px;
+          }
+          
+          .col {
+            flex: 1;
+          }
+          
+          .direction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+          }
+          
+          .direction-btn {
+            padding: 8px 4px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+          }
+          
+          .direction-btn:hover {
+            background: var(--surface);
+          }
+          
+          .direction-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+          }
+          
+          .buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 24px;
+          }
+          
+          .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+          }
+          
+          .btn-primary {
+            background: var(--accent);
+            color: white;
+          }
+          
+          .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+          }
+          
+          .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+          }
+          
+          .btn-secondary:hover {
+            background: var(--border);
+          }
+        </style>
+      </head>
+      <body data-theme="light">
+        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+        
+        <div class="container">
+          <div class="header">
+            <div class="title">CladzFinal</div>
+            <div class="subtitle">#{timestamp} • Multi-Value Layout</div>
+          </div>
+          
+          <!-- Manual Unit Selection -->
+          <div class="section">
+            <div class="section-title">Units & Precision</div>
+            <div class="form-group">
+              <label class="label">Unit Override</label>
+              <select class="select" id="manual-unit" onchange="updateUnit()">
+                <option value="auto">Auto-Detect</option>
+                <option value="mm">Millimeters (mm)</option>
+                <option value="cm">Centimeters (cm)</option>
+                <option value="m">Meters (m)</option>
+                <option value="inches">Inches</option>
+                <option value="feet">Feet</option>
+              </select>
+              <div class="hint">Current: #{effective_unit}</div>
+            </div>
+          </div>
+          
+          <!-- Multi-Value Dimensions -->
+          <div class="section">
+            <div class="section-title">Dimensions</div>
+            <div class="row">
+              <div class="col">
+                <div class="form-group">
+                  <label class="label">Length</label>
+                  <div class="input-group">
+                    <input type="text" class="input" id="length" value="600" placeholder="600;800;400">
+                    <div class="unit-display" id="length-unit">#{effective_unit}</div>
+                  </div>
+                  <div class="hint">Multi: 600;800;400</div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="form-group">
+                  <label class="label">Height</label>
+                  <div class="input-group">
+                    <input type="text" class="input" id="height" value="300" placeholder="300;200;400" onchange="updateStartRowOptions()">
+                    <div class="unit-display" id="height-unit">#{effective_unit}</div>
+                  </div>
+                  <div class="hint">Multi: 300;200;400</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Start Row Height -->
+            <div class="form-group">
+              <label class="label">Start Row Height</label>
+              <select class="select" id="start-row-height">
+                <option value="0">First Height (300)</option>
+              </select>
+              <div class="hint">Starting height for multi-value layouts</div>
+            </div>
+          </div>
+          
+          <!-- Layout Direction -->
+          <div class="section">
+            <div class="section-title">Layout Starting Point</div>
+            <div class="direction-grid">
+              <div class="direction-btn" data-direction="top_left" onclick="selectDirection('top_left')">↖ TL</div>
+              <div class="direction-btn" data-direction="top" onclick="selectDirection('top')">↑ Top</div>
+              <div class="direction-btn" data-direction="top_right" onclick="selectDirection('top_right')">↗ TR</div>
+              <div class="direction-btn" data-direction="left" onclick="selectDirection('left')">← Left</div>
+              <div class="direction-btn active" data-direction="center" onclick="selectDirection('center')">⊙ Center</div>
+              <div class="direction-btn" data-direction="right" onclick="selectDirection('right')">Right →</div>
+              <div class="direction-btn" data-direction="bottom_left" onclick="selectDirection('bottom_left')">↙ BL</div>
+              <div class="direction-btn" data-direction="bottom" onclick="selectDirection('bottom')">↓ Bottom</div>
+              <div class="direction-btn" data-direction="bottom_right" onclick="selectDirection('bottom_right')">↘ BR</div>
+            </div>
+          </div>
+          
+          <!-- Settings -->
+          <div class="section">
+            <div class="section-title">Settings</div>
+            <div class="row">
+              <div class="col">
+                <div class="form-group">
+                  <label class="label">Thickness</label>
+                  <div class="input-group">
+                    <input type="number" class="input" id="thickness" value="20" min="1">
+                    <div class="unit-display" id="thickness-unit">#{effective_unit}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="form-group">
+                  <label class="label">Pattern</label>
+                  <select class="select" id="pattern-type">
+                    <option value="running_bond">Running Bond</option>
+                    <option value="stack_bond">Stack Bond</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col">
+                <div class="form-group">
+                  <label class="label">Joint Length</label>
+                  <div class="input-group">
+                    <input type="number" class="input" id="joint-length" value="5" min="0">
+                    <div class="unit-display" id="joint-length-unit">#{effective_unit}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="form-group">
+                  <label class="label">Joint Width</label>
+                  <div class="input-group">
+                    <input type="number" class="input" id="joint-width" value="5" min="0">
+                    <div class="unit-display" id="joint-width-unit">#{effective_unit}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="label">Material Name</label>
+              <input type="text" class="input" id="color-name" value="CladzFinal-Final">
+            </div>
+          </div>
+          
+          <div class="buttons">
+            <button class="btn btn-secondary" onclick="generatePreview()">Preview</button>
+            <button class="btn btn-primary" onclick="commitLayout()">Create</button>
+          </div>
+        </div>
+        
+        <script>
+          let currentDirection = 'center';
+          let currentTheme = 'light';
+          
+          function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+          }
+          
+          function updateUnit() {
+            const unit = document.getElementById('manual-unit').value;
+            const displayUnit = unit === 'auto' ? '#{effective_unit}' : unit;
+            
+            document.querySelectorAll('.unit-display').forEach(el => {
+              el.textContent = displayUnit;
+            });
+            
+            // Set default values based on unit
+            if (unit !== 'auto') {
+              setDefaultValues(displayUnit);
+            }
+          }
+          
+          function setDefaultValues(unit) {
+            const defaults = {
+              'mm': { length: '600', height: '300', thickness: 20, joint: 5 },
+              'cm': { length: '60', height: '30', thickness: 2, joint: 0.5 },
+              'm': { length: '0.6', height: '0.3', thickness: 0.02, joint: 0.005 },
+              'inches': { length: '24', height: '12', thickness: 0.8, joint: 0.2 },
+              'feet': { length: '2', height: '1', thickness: 0.07, joint: 0.02 }
+            };
+            
+            const values = defaults[unit] || defaults['mm'];
+            
+            document.getElementById('length').value = values.length;
+            document.getElementById('height').value = values.height;
+            document.getElementById('thickness').value = values.thickness;
+            document.getElementById('joint-length').value = values.joint;
+            document.getElementById('joint-width').value = values.joint;
+          }
+          
+          function selectDirection(direction) {
+            currentDirection = direction;
+            
+            document.querySelectorAll('.direction-btn').forEach(btn => {
+              btn.classList.remove('active');
+            });
+            
+            document.querySelector(`[data-direction="${direction}"]`).classList.add('active');
+          }
+          
+          function updateStartRowOptions() {
+            const heightInput = document.getElementById('height').value;
+            const select = document.getElementById('start-row-height');
+            
+            select.innerHTML = '';
+            
+            if (heightInput.includes(';')) {
+              const heights = heightInput.split(';').map(h => h.trim()).filter(h => h);
+              heights.forEach((height, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `Start with ${height} (${index + 1}/${heights.length})`;
+                select.appendChild(option);
+              });
+            } else {
+              const option = document.createElement('option');
+              option.value = '0';
+              option.textContent = `Single Height (${heightInput})`;
+              select.appendChild(option);
+            }
+          }
+          
+          function generatePreview() {
+            const values = {
+              length: document.getElementById('length').value,
+              height: document.getElementById('height').value,
+              thickness: document.getElementById('thickness').value,
+              joint_length: document.getElementById('joint-length').value,
+              joint_width: document.getElementById('joint-width').value,
+              row_offset: document.getElementById('thickness').value,
+              color_name: document.getElementById('color-name').value,
+              edge_handling: 'precise_cut',
+              pattern_type: document.getElementById('pattern-type').value,
+              layout_alignment: 'center',
+              manual_unit: document.getElementById('manual-unit').value,
+              layout_start_direction: currentDirection,
+              start_row_height_index: document.getElementById('start-row-height').value,
+              extension_uniform: '0.000',
+              extension_top: '0.000',
+              extension_right: '0.000',
+              extension_bottom: '0.000',
+              extension_left: '0.000'
+            };
+            
+            try {
+              if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_preview(JSON.stringify(values));
+              } else {
+                window.location.href = 'skp:cladzfinal_preview@' + JSON.stringify(values);
+              }
+            } catch (error) {
+              console.error('Error:', error);
+            }
+          }
+          
+          function commitLayout() {
+            const values = {
+              length: document.getElementById('length').value,
+              height: document.getElementById('height').value,
+              thickness: document.getElementById('thickness').value,
+              joint_length: document.getElementById('joint-length').value,
+              joint_width: document.getElementById('joint-width').value,
+              row_offset: document.getElementById('thickness').value,
+              color_name: document.getElementById('color-name').value,
+              edge_handling: 'precise_cut',
+              pattern_type: document.getElementById('pattern-type').value,
+              layout_alignment: 'center',
+              manual_unit: document.getElementById('manual-unit').value,
+              layout_start_direction: currentDirection,
+              start_row_height_index: document.getElementById('start-row-height').value,
+              extension_uniform: '0.000',
+              extension_top: '0.000',
+              extension_right: '0.000',
+              extension_bottom: '0.000',
+              extension_left: '0.000'
+            };
+            
+            try {
+              if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_commit(JSON.stringify(values));
+              } else {
+                window.location.href = 'skp:cladzfinal_commit@' + JSON.stringify(values);
+              }
+            } catch (error) {
+              console.error('Error:', error);
+            }
+          }
+          
+          // Initialize
+          updateStartRowOptions();
+          
+          console.log('CladzFinal FINAL loaded at #{timestamp}');
+        </script>
+      </body>
+      </html>
+    HTML
+    
+    html
+  end
+  
+  # ENHANCED: Process layout with all new features
+  def self.process_layout_with_values(values_json, face_position, redo_mode, is_preview = false)
+    begin
+      values = JSON.parse(values_json)
+      puts "[FINAL] Processing values (preview=#{is_preview}): #{values}"
+      
+      # Store values
+      @@length = values['length'].to_s
+      @@height = values['height'].to_s
+      @@thickness = values['thickness'].to_f
+      @@joint_length = values['joint_length'].to_f
+      @@joint_width = values['joint_width'].to_f
+      @@row_offset = values['row_offset'].to_f
+      @@color_name = values['color_name'].to_s
+      
+      @@edge_handling = values['edge_handling'] || "precise_cut"
+      @@extension_uniform = (values['extension_uniform'] || 0.0).to_f
+      @@extension_top = (values['extension_top'] || 0.0).to_f
+      @@extension_right = (values['extension_right'] || 0.0).to_f
+      @@extension_bottom = (values['extension_bottom'] || 0.0).to_f
+      @@extension_left = (values['extension_left'] || 0.0).to_f
+      @@pattern_type = values['pattern_type'] || "running_bond"
+      
+      # NEW: Store new features
+      @@manual_unit = values['manual_unit'] || "auto"
+      @@layout_start_direction = values['layout_start_direction'] || "center"
+      @@start_row_height_index = (values['start_row_height_index'] || 0).to_i
+      
+      puts "[FINAL] Features: Unit=#{@@manual_unit}, Direction=#{@@layout_start_direction}, StartRow=#{@@start_row_height_index}"
+      
+      result = create_layout(face_position, redo_mode, { preview: is_preview })
+      
+      if result == 0
+        if !is_preview
+          UI.messagebox("Layout creation failed.")
+        end
+      else
+        puts "[FINAL] Layout #{is_preview ? 'preview' : 'permanent'} created with all features!"
+      end
+      
+      return result
+      
+    rescue => e
+      puts "[FINAL] Error: #{e.message}"
+      if !is_preview
+        UI.messagebox("Error: #{e.message}")
+      end
+      return 0
+    end
+  end
+  
+end
+
+# Update menu with timestamp
+if defined?(UI) && UI.respond_to?(:menu)
+  timestamp = Time.now.strftime("%H:%M:%S")
+  
+  # Remove old menu items
+  begin
+    UI.menu("Extensions").remove_item("CladzFinal V8 ULTIMATE")
+    UI.menu("Extensions").remove_item("CladzFinal NEW DIALOG #{timestamp}")
+  rescue
+    # Ignore if doesn't exist
+  end
+  
+  # Add new menu item
+  UI.menu("Extensions").add_item("CladzFinal FINAL #{timestamp}") {
+    model = Sketchup.active_model
+    selection = model.selection
+    
+    if selection.empty?
+      UI.messagebox("Please select a face first.")
+      next
+    end
+    
+    face = nil
+    matrix = Geom::Transformation.new
+    
+    selection.each do |entity|
+      if entity.is_a?(Sketchup::Face)
+        face = entity
+        break
+      elsif entity.is_a?(Sketchup::Group) || entity.is_a?(Sketchup::ComponentInstance)
+        entity.definition.entities.each do |sub_entity|
+          if sub_entity.is_a?(Sketchup::Face)
+            face = sub_entity
+            matrix = entity.transformation
+            break
+          end
+        end
+        break if face
+      end
+    end
+    
+    if face
+      face_position = CladzFinalFacePosition.new
+      face_position.face = face
+      face_position.matrix = matrix
+      
+      BR_CLADZFINAL.display_dialog(face_position, 0)
+    else
+      UI.messagebox("Please select a face.")
+    end
+  }
+  
+  puts "[FINAL] Menu updated: CladzFinal FINAL #{timestamp}"
+end
+
+puts "✅ FINAL FEATURES loaded!"
+puts "   → Apple-style minimal design (light/dark mode)"
+puts "   → Manual unit selection dropdown"
+puts "   → 8-point layout starting direction"
+puts "   → Start row height for multi-values"
+puts "   → Compact design (no scrolling needed)"
+puts "   → Menu: 'CladzFinal FINAL #{Time.now.strftime("%H:%M:%S")}'"

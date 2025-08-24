@@ -36,41 +36,53 @@ module BurgerPatternPreset
     face_position.face = face
     face_position.matrix = Geom::Transformation.new
     
-    # Set up the burger pattern parameters
-    # IMPORTANT: We need to create this as ROWS, not columns
+    # Set up the REVISED burger pattern parameters
+    # NEW LOGIC: Patty pieces remain exactly 300mm, spacer added to bun pieces
     
-    # Your pattern analysis:
-    # Row 1 (Bottom): Height 0.3m, 3 pieces of 0.6m each
-    # Row 2 (Patty):  Height 0.8m, 6 pieces of 0.3m each  
-    # Row 3 (Cheese): Height 0.3m, 3 pieces of 0.6m each
-    # Row 4 (Top):    Height 0.1m, 3 pieces of 0.6m each
+    # REVISED Pattern Structure:
+    # Bun (above) - covers 2x300mm patties + spacer distance
+    # Spacer
+    # Patty (exactly 300mm)
+    # Patty (exactly 300mm) 
+    # Spacer
+    # Bun (below) - covers 2x300mm patties + spacer distance
     
-    # For the multi-value system to work, we need to think differently:
-    # Heights cycle through: 0.3, 0.8, 0.3, 0.1 (then repeat)
-    # Lengths need to match the row pattern
+    # Calculate bun length to avoid decimals
+    # Two 300mm patties = 600mm
+    # To avoid decimals like 600.3mm, use 610mm bun pieces (adds 10mm total spacer)
+    # This gives clean whole numbers: 610mm bun, 300mm patties
     
-    # Set burger pattern parameters
-    BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@height, "0.3;0.8;0.3;0.1")  # 4 different heights
-    BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@length, "0.6;0.3")  # Will cycle between 0.6 and 0.3
+    spacer_distance = 10.0  # 10mm total spacer (adjustable to avoid decimals)
+    patty_length = 300.0    # Exactly 300mm (non-negotiable)
+    bun_length = (2 * patty_length) + spacer_distance  # 610mm to cover patties + spacer
+    
+    # Set burger pattern parameters with revised logic
+    BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@height, "0.3;0.8;0.3;0.1")  # Heights unchanged
+    BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@length, "#{bun_length/1000.0};#{patty_length/1000.0}")  # Bun: 0.61m, Patty: 0.3m
     BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@thickness, 0.05)  # 5cm thickness for visibility
     BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@joint_length, 0.01)  # 1cm joint
     BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@joint_width, 0.01)   # 1cm joint
-    BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@color_name, "Burger-Pattern")
+    BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@color_name, "Burger-Pattern-Revised")
     BR_CLADZFINAL_V9_STANDALONE.class_variable_set(:@@pattern_type, "stack_bond")  # No offset for clean layers
     
-    puts "Burger Pattern Parameters Set:"
+    puts "REVISED Burger Pattern Parameters Set:"
     puts "  Heights: 0.3;0.8;0.3;0.1 (Bottom Bun, Patty, Cheese, Top Bun)"
-    puts "  Lengths: 0.6;0.3 (Will cycle to create the pattern)"
+    puts "  Lengths: #{bun_length}mm bun pieces, #{patty_length}mm patty pieces"
+    puts "  Spacer Distance: #{spacer_distance}mm (added to bun length)"
     puts "  Thickness: 0.05m (5cm for visibility)"
+    puts "  PATTY PIECES REMAIN EXACTLY 300MM - NO SUBTRACTION!"
     
     # Ask for preview or commit
     result = UI.messagebox(
-      "🍔 BURGER PATTERN READY 🍔\n\n" +
-      "Row 1 (Bottom): 0.3m high, 0.6m pieces\n" +
-      "Row 2 (Patty):  0.8m high, 0.3m pieces\n" +
-      "Row 3 (Cheese): 0.3m high, 0.6m pieces\n" +
-      "Row 4 (Top):    0.1m high, 0.6m pieces\n\n" +
-      "Pattern will repeat vertically.\n\n" +
+      "🍔 REVISED BURGER PATTERN READY 🍔\n\n" +
+      "NEW LOGIC - Patty pieces remain exactly 300mm:\n\n" +
+      "Row 1 (Bottom Bun): 0.3m high, #{bun_length}mm pieces\n" +
+      "Row 2 (Patty):      0.8m high, #{patty_length}mm pieces (EXACT)\n" +
+      "Row 3 (Cheese Bun): 0.3m high, #{bun_length}mm pieces\n" +
+      "Row 4 (Top Bun):    0.1m high, #{bun_length}mm pieces\n\n" +
+      "✅ Patty pieces: Exactly #{patty_length}mm (no subtraction)\n" +
+      "✅ Bun pieces: #{bun_length}mm (covers 2×#{patty_length}mm + #{spacer_distance}mm spacer)\n" +
+      "✅ All dimensions are whole numbers\n\n" +
       "Choose action:",
       MB_YESNOCANCEL,
       "Preview | Commit | Cancel"
@@ -130,13 +142,17 @@ module BurgerPatternPreset
       "Material Name:"
     ]
     
-    # Default to your exact burger pattern
+    # Default to REVISED burger pattern with exact 300mm patties
+    spacer_distance = 10.0  # 10mm spacer
+    patty_length = 300.0    # Exactly 300mm
+    bun_length = (2 * patty_length) + spacer_distance  # 610mm
+    
     defaults = [
-      "0.3;0.8;0.3;0.1",  # Your exact heights
-      "0.6;0.3",          # Will cycle to create your pattern
+      "0.3;0.8;0.3;0.1",  # Heights unchanged
+      "#{bun_length/1000.0};#{patty_length/1000.0}",  # 0.61m bun, 0.3m patty (EXACT)
       "0.05",             # 5cm thickness
       "0.01",             # 1cm joints
-      "Burger-Layers"
+      "Burger-Revised"
     ]
     
     list = ["", "", "", "", ""]

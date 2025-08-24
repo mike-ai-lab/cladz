@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CladzFinal V8 ULTIMATE - Perfect Centering & Precise Cutting [TAG: CLADZFINAL_V001_20250118_1200]</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        .header .subtitle {
+            margin: 5px 0 0 0;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .section-header {
+            background-color: #f8f9fa;
+            padding: 12px 15px;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .section-content {
+            padding: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .input-group input {
+            flex: 1;
+        }
+        .unit-label {
+            font-size: 12px;
+            color: #666;
+            white-space: nowrap;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-preview {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-preview:hover {
+            background-color: #218838;
+        }
+        .btn-commit {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-commit:hover {
+            background-color: #0056b3;
+        }
+        .btn-close {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-close:hover {
+            background-color: #545b62;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 3px;
+        }
+        .advanced-section {
+            background-color: #f8f9fa;
+        }
+        .preset-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .preset-controls select {
+            flex: 1;
+        }
+        .preset-controls button {
+            padding: 8px 12px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .preset-controls button:hover {
+            background-color: #138496;
+        }
+        .tag-info {
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CladzFinal V8 ULTIMATE</h1>
+            <div class="subtitle">Perfect Centering & Precise Edge Cutting</div>
+        </div>
+        
+        <div class="content">
+            <!-- Preset Management -->
+            <div class="section">
+                <div class="section-header">Presets</div>
+                <div class="section-content">
+                    <div class="preset-controls">
+                        <select id="preset-select">
+                            <option value="">Select a preset...</option>
+                        </select>
+                        <button onclick="savePreset()">Save</button>
+                        <button onclick="deletePreset()">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basic Dimensions -->
+            <div class="section">
+                <div class="section-header">Basic Dimensions</div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="length">Length</label>
+                        <div class="input-group">
+                            <input type="number" id="length" value="60" step="0.1" min="0.1">
+                            <span class="unit-label" id="length-unit">cm</span>
+                        </div>
+                        <div class="help-text">Length of each cladding element</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="height">Height</label>
+                        <div class="input-group">
+                            <input type="number" id="height" value="30" step="0.1" min="0.1">
+                            <span class="unit-label" id="height-unit">cm</span>
+                        </div>
+                        <div class="help-text">Height of each cladding element</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="thickness">Thickness</label>
+                        <div class="input-group">
+                            <input type="number" id="thickness" value="2" step="0.1" min="0">
+                            <span class="unit-label" id="thickness-unit">cm</span>
+                        </div>
+                        <div class="help-text">Thickness of cladding elements (0 for flat)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Joints & Spacing -->
+            <div class="section">
+                <div class="section-header">Joints & Spacing</div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="joint_length">Joint Length</label>
+                        <div class="input-group">
+                            <input type="number" id="joint_length" value="0.5" step="0.1" min="0">
+                            <span class="unit-label" id="joint_length-unit">cm</span>
+                        </div>
+                        <div class="help-text">Horizontal spacing between elements</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="joint_width">Joint Width</label>
+                        <div class="input-group">
+                            <input type="number" id="joint_width" value="0.5" step="0.1" min="0">
+                            <span class="unit-label" id="joint_width-unit">cm</span>
+                        </div>
+                        <div class="help-text">Vertical spacing between rows</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="row_offset">Row Offset</label>
+                        <div class="input-group">
+                            <input type="number" id="row_offset" value="30" step="0.1" min="0">
+                            <span class="unit-label" id="row_offset-unit">cm</span>
+                        </div>
+                        <div class="help-text">Horizontal offset for staggered pattern</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- V8 ULTIMATE Advanced Controls -->
+            <div class="section advanced-section">
+                <div class="section-header">V8 ULTIMATE - Advanced Controls</div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="edge_handling">Edge Handling</label>
+                        <select id="edge_handling">
+                            <option value="precise_cut">Precise Cut (Recommended)</option>
+                            <option value="partial">Partial Elements</option>
+                            <option value="full_only">Full Elements Only</option>
+                            <option value="center">Center Point Based</option>
+                        </select>
+                        <div class="help-text">How elements are handled at face boundaries</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pattern_type">Pattern Type</label>
+                        <select id="pattern_type">
+                            <option value="running_bond">Running Bond (Brick)</option>
+                            <option value="stack_bond">Stack Bond (Grid)</option>
+                            <option value="custom_stagger">Custom Stagger</option>
+                        </select>
+                        <div class="help-text">Layout pattern for the cladding</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="extension_uniform">Uniform Extension</label>
+                        <div class="input-group">
+                            <input type="number" id="extension_uniform" value="0" step="0.1">
+                            <span class="unit-label" id="extension_uniform-unit">cm</span>
+                        </div>
+                        <div class="help-text">Extend layout beyond face bounds (all sides)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Material -->
+            <div class="section">
+                <div class="section-header">Material</div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="color_name">Material Name</label>
+                        <input type="text" id="color_name" value="CladzFinal-V8" placeholder="Material name or RGB (122,250,0)">
+                        <div class="help-text">Material name or RGB values (e.g., "122,250,0")</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="btn btn-preview" onclick="generatePreview()">Gen. Preview</button>
+                <button class="btn btn-commit" onclick="commitLayout()">Commit</button>
+                <button class="btn btn-close" onclick="closeDialog()">Close</button>
+            </div>
+
+            <div class="tag-info">
+                Version: v001 | Tag: CLADZFINAL_V001_20250118_1200
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUnits = 'cm';
+
+        // Initialize dialog
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[CladzFinal V8 ULTIMATE] Dialog initialized');
+            
+            // Request units from SketchUp
+            if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_get_units();
+            }
+            
+            // Load presets
+            loadPresets();
+        });
+
+        // Set model units (called from Ruby)
+        function setModelUnits(units) {
+            currentUnits = units;
+            console.log('[CladzFinal V8 ULTIMATE] Model units set to:', units);
+            
+            // Update all unit labels
+            document.querySelectorAll('.unit-label').forEach(label => {
+                label.textContent = units;
+            });
+        }
+
+        // Get form values
+        function getFormValues() {
+            return {
+                length: parseFloat(document.getElementById('length').value) || 60,
+                height: parseFloat(document.getElementById('height').value) || 30,
+                thickness: parseFloat(document.getElementById('thickness').value) || 2,
+                joint_length: parseFloat(document.getElementById('joint_length').value) || 0.5,
+                joint_width: parseFloat(document.getElementById('joint_width').value) || 0.5,
+                row_offset: parseFloat(document.getElementById('row_offset').value) || 30,
+                color_name: document.getElementById('color_name').value || 'CladzFinal-V8',
+                edge_handling: document.getElementById('edge_handling').value || 'precise_cut',
+                pattern_type: document.getElementById('pattern_type').value || 'running_bond',
+                extension_uniform: parseFloat(document.getElementById('extension_uniform').value) || 0,
+                extension_top: 0,
+                extension_right: 0,
+                extension_bottom: 0,
+                extension_left: 0,
+                layout_alignment: 'center',
+                stagger_variation: 0
+            };
+        }
+
+        // Generate preview
+        function generatePreview() {
+            console.log('[CladzFinal V8 ULTIMATE] Generating preview...');
+            const values = getFormValues();
+            
+            if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_preview(JSON.stringify(values));
+            } else {
+                console.log('[CladzFinal V8 ULTIMATE] Preview values:', values);
+            }
+        }
+
+        // Commit layout
+        function commitLayout() {
+            console.log('[CladzFinal V8 ULTIMATE] Committing layout...');
+            const values = getFormValues();
+            
+            if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_commit(JSON.stringify(values));
+            } else {
+                console.log('[CladzFinal V8 ULTIMATE] Commit values:', values);
+            }
+        }
+
+        // Close dialog
+        function closeDialog() {
+            console.log('[CladzFinal V8 ULTIMATE] Closing dialog...');
+            
+            if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_close();
+            }
+        }
+
+        // Preset management
+        function loadPresets() {
+            if (typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_load_presets();
+            }
+        }
+
+        function clearPresetList() {
+            const select = document.getElementById('preset-select');
+            select.innerHTML = '<option value="">Select a preset...</option>';
+        }
+
+        function addPresetToList(presetName) {
+            const select = document.getElementById('preset-select');
+            const option = document.createElement('option');
+            option.value = presetName;
+            option.textContent = presetName;
+            select.appendChild(option);
+        }
+
+        function setPresetValues(values) {
+            Object.keys(values).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.value = values[key];
+                }
+            });
+        }
+
+        function savePreset() {
+            const name = prompt('Enter preset name:');
+            if (name) {
+                const values = getFormValues();
+                values.name = name;
+                
+                if (typeof sketchup !== 'undefined') {
+                    sketchup.cladzfinal_save_preset(JSON.stringify(values));
+                }
+            }
+        }
+
+        function deletePreset() {
+            const select = document.getElementById('preset-select');
+            const presetName = select.value;
+            
+            if (!presetName) {
+                alert('Please select a preset to delete.');
+                return;
+            }
+            
+            if (confirm(`Delete preset "${presetName}"?`)) {
+                if (typeof sketchup !== 'undefined') {
+                    sketchup.cladzfinal_delete_preset(presetName);
+                }
+            }
+        }
+
+        // Preset selection handler
+        document.getElementById('preset-select').addEventListener('change', function() {
+            const presetName = this.value;
+            if (presetName && typeof sketchup !== 'undefined') {
+                sketchup.cladzfinal_load_preset(presetName);
+            }
+        });
+
+        // Enter key handling
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                generatePreview();
+            }
+        });
+
+        console.log('[CladzFinal V8 ULTIMATE] Dialog script loaded - CLADZFINAL_V001_20250118_1200');
+    </script>
+</body>
+</html>

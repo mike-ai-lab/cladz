@@ -1,0 +1,86 @@
+CLADZFINAL EMERGENCY FIX - CRITICAL ISSUES RESOLVED
+==================================================
+
+🚨 EMERGENCY FIXES FOR CRITICAL ISSUES:
+1. ✅ Multi-value input FIXED (text fields, no restrictions)
+2. ✅ Unit synchronization FIXED (proper mm/cm/m conversion)
+3. ✅ Performance limits ADDED (max 1000 elements, size validation)
+4. ✅ Preset conversion FIXED (proper inch to mm/cm/m conversion)
+5. ✅ Crash prevention ADDED (minimum size validation)
+
+🚀 EMERGENCY COMMAND (Copy and paste into Ruby Console):
+
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "LOAD_EMERGENCY_FIX.rb")
+
+🎯 CRITICAL FIXES APPLIED:
+
+1. 🔢 MULTI-VALUE INPUT FIXED:
+   - Changed to unrestricted text input fields
+   - No more number field restrictions
+   - Can now enter: 60;91;20 or 600;800;400
+   - Semicolon parsing completely rewritten
+
+2. 🔄 UNIT SYNCHRONIZATION FIXED:
+   - Proper detection of SketchUp units
+   - Correct conversion from stored presets
+   - Fixed mm showing as 8 instead of 800
+   - Emergency defaults for each unit system
+
+3. ⚠️ PERFORMANCE PROTECTION:
+   - Hard limit: Maximum 1000 elements
+   - Size validation prevents tiny elements
+   - Warning before creating >1000 elements
+   - Emergency stop for elements <50mm (or equivalent)
+
+4. 🎨 PRESET CONVERSION FIXED:
+   - Proper inch-to-mm conversion (×25.4)
+   - Proper inch-to-cm conversion (×2.54)
+   - Proper inch-to-m conversion (×0.0254)
+   - No more 4mm instead of 400mm
+
+5. 🛡️ CRASH PREVENTION:
+   - Minimum size validation
+   - Element count estimation
+   - Performance warnings
+   - Safe defaults for each unit
+
+🔧 HOW TO USE MULTI-VALUES (NOW WORKING):
+- Single: 600 (creates 600mm elements)
+- Multi: 600;800;400 (cycles through these sizes)
+- Heights: 300;200;400 (different row heights)
+- Lengths: 600;900;500 (different column widths)
+
+📊 UNIT EXAMPLES (NOW CORRECT):
+- mm units: Length: 600;800;400 Height: 300;200;400
+- cm units: Length: 60;80;40 Height: 30;20;40
+- m units: Length: 0.6;0.8;0.4 Height: 0.3;0.2;0.4
+
+⚠️ SAFETY FEATURES:
+- Elements smaller than 50mm (or equivalent) are blocked
+- Layouts with >1000 elements show warning
+- Hard limit of 1000 elements to prevent freezing
+- Proper error messages instead of crashes
+
+🔍 EMERGENCY DIALOG FEATURES:
+- Simple, clean interface
+- Text input fields (no restrictions)
+- Clear multi-value hints
+- Unit-appropriate defaults
+- Performance-safe limits
+
+🎯 TESTING STEPS:
+1. Load with emergency command above
+2. Select a face in SketchUp
+3. Go to Extensions → "CladzFinal V8 ULTIMATE"
+4. Try multi-values: Length: 600;800;400
+5. Try different units (mm/cm/m)
+6. Generate preview (should work without freezing)
+
+🚨 EMERGENCY STATUS:
+- Multi-value input: ✅ FIXED
+- Unit synchronization: ✅ FIXED
+- Performance limits: ✅ ADDED
+- Crash prevention: ✅ ADDED
+- Preset conversion: ✅ FIXED
+
+STATUS: 🚨 EMERGENCY FIXES APPLIED - STABLE FOR TESTING

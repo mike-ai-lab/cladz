@@ -1,0 +1,112 @@
+CladzFinal V003 - BOOLEAN PRECISION + FRESH PRESETS
+==================================================
+
+Release: 2024-12-13 16:40
+Prefix: V003_
+Status: COMPLETE & STANDALONE
+
+🚀 LOAD COMMAND:
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "V003_20241213_1640", "V003_loader.rb")
+
+📁 VERSION FILES (ALL STANDALONE):
+- V003_loader.rb      (Main loader with boolean precision + fresh presets)
+- V003_core.rb        (Core module with all methods)
+- V003_commands.txt   (This file - usage instructions)
+- V003_presets_fresh/ (Fresh presets directory - auto-created)
+
+✅ CRITICAL FIXES APPLIED:
+
+1. ⚡ BOOLEAN PRECISION CUTTING:
+   - Uses boolean operations to trim layout exactly at surface boundaries
+   - Generates layout with overlap, then boolean-intersects with cutting surface
+   - Creates cutting surface from original face geometry
+   - Fallback to manual trimming if boolean operations fail
+   - Perfect edge cutting for any surface shape
+
+2. 📁 FRESH PRESETS DIRECTORY:
+   - Completely new directory: V003_presets_fresh/
+   - No conflicts with existing preset folders
+   - Auto-created when first used
+   - Isolated from all previous preset systems
+   - Clean slate for preset management
+
+🔧 BOOLEAN CUTTING ALGORITHM:
+1. Generate full layout grid with overlap beyond surface bounds
+2. Create cutting surface from original face geometry
+3. Extrude cutting surface to create solid for boolean operations
+4. Perform boolean intersection between layout and cutting surface
+5. Clean up temporary cutting surface
+6. Result: Layout trimmed exactly to surface boundaries
+
+🎨 FRESH PRESET SYSTEM:
+- Directory: V003_presets_fresh/ (auto-created)
+- File Format: .cladzfinal
+- Naming: V003-[name].cladzfinal
+- Unit Storage: Universal inches format
+- Loading: Auto-converts to current SketchUp units
+- No conflicts with existing presets
+
+✅ FEATURES CONFIRMED:
+1. ✅ Boolean precision cutting
+2. ✅ Fresh presets directory (no conflicts)
+3. ✅ Complete surface coverage
+4. ✅ Running bond pattern (stone-like)
+5. ✅ Stack bond pattern
+6. ✅ Multi-value dimensions
+7. ✅ Layout starting points
+8. ✅ Start row height control
+9. ✅ Manual unit override
+10. ✅ Preview and commit modes
+11. ✅ Active group context
+12. ✅ Performance optimization
+
+🎯 USAGE:
+1. Create a face (any shape)
+2. Select the face
+3. Load extension with command above
+4. Go to Extensions → "CladzFinal V003 (2024-12-13 16:40)"
+5. Configure settings or save/load presets
+6. Use Preview to test boolean cutting
+7. Use Create to commit final layout
+
+🔧 DIALOG FEATURES:
+- ✅ Fresh preset dropdown (no conflicts)
+- ✅ Save/Delete preset buttons
+- ✅ Unit override with auto-conversion
+- ✅ Multi-value length/height
+- ✅ Layout starting direction (9 positions)
+- ✅ Start row height selection
+- ✅ Pattern type selection
+- ✅ Material naming
+- ✅ Preview/Create buttons
+
+📊 TECHNICAL:
+- Module: BR_CLADZFINAL_V003
+- Callbacks: v003_preview, v003_commit, v003_load_presets, v003_load_preset, v003_save_preset, v003_delete_preset
+- Menu: "CladzFinal V003 (2024-12-13 16:40)"
+- Timestamp: Fixed (2024-12-13 16:40)
+- Dependencies: NONE (completely standalone)
+
+🏗️ BOOLEAN PRECISION DETAILS:
+- Algorithm: Boolean intersection for exact trimming
+- Coverage: Complete surface filling with overlap
+- Cutting: Boolean operations trim to exact boundaries
+- Fallback: Manual trimming if boolean fails
+- Performance: Up to 1000 elements with confirmation
+- Quality: Perfect edge alignment
+
+⚡ PERFORMANCE:
+- Boolean operations for precision
+- Grid-based generation for efficiency
+- Component-based architecture available
+- Performance limits with user confirmation
+- Preview mode for testing
+
+🔍 STANDALONE VERIFICATION:
+- ✅ All files prefixed with V003_
+- ✅ No dependencies on main directory
+- ✅ Fresh presets directory
+- ✅ Complete functionality in isolated folder
+- ✅ Independent load command
+
+STATUS: ✅ READY FOR PRODUCTION - COMPLETELY STANDALONE

@@ -1,0 +1,89 @@
+=== [2025-01-18 17:00] ===
+Version: v003_605x300
+Unique Tag: BURGGEN_V003_20250118_1700
+Changed Files:
+- v003/loader.rb (NEW - loader for 605x300 version)
+- v003/enhanced_burger_generator_v6_605x300.rb (NEW - 605x300 dimensions version)
+Summary:
+- NEW: Enhanced Burger Generator V6 with 605x300mm dimensions (not 610x300)
+- NEW: Dialog box parameter memory feature - remembers your last settings
+- NEW: 5mm joints across all layout as requested
+- NEW: 3D volume generation based on thickness value (not just 2D faces)
+- NEW: Professional parameter persistence system
+- NEW: Height Pattern: 605;300;605;300;100 (605x300 dimensions)
+- NEW: Length Pattern: 300 (300mm pieces)
+- NEW: All pieces generated as 3D volumes with proper thickness
+- ENHANCED: Cookie cutter mode for face trimming
+- ENHANCED: Center mode with proper positioning
+- ENHANCED: Multi-face support with combined bounds calculation
+- ENHANCED: Material assignment to all faces of 3D volumes
+- PRESERVED: All working functionality from previous versions
+- PERFORMANCE: Optimized 3D volume creation with group organization
+- RELIABILITY: Parameter memory prevents repetitive input
+
+=== [2025-01-18 15:00] ===
+Version: v002_fixed
+Unique Tag: BURGGEN_V002_20250118_1500
+Changed Files:
+- v002/loader.rb (updated to use fixed version)
+- v002/enhanced_burger_generator_v5_fixed.rb (NEW - working version)
+Summary:
+- FIXED: Center mode now works properly and fills entire area like other corners
+- FIXED: Uses exact same proven algorithm from v001 with proper center offset calculation
+- FIXED: Removed broken HTML dialog that was causing issues
+- FIXED: Center mode generates thousands of pieces instead of just 5
+- NEW: Simple "Center" option added to starting corner dropdown menu
+- NEW: Proper center offset calculation that centers pattern while filling entire area
+- PRESERVED: All working functionality from v001 (cookie cutter, multi-face, patty cutting)
+- PRESERVED: Simple, reliable UI that works without issues
+- PERFORMANCE: Uses proven generation algorithm - no experimental code
+- RELIABILITY: Tested center calculation that actually works
+
+=== [2025-01-18 14:00] ===
+Version: v002
+Unique Tag: BURGGEN_V002_20250118_1400
+Changed Files:
+- v002/loader.rb
+- v002/enhanced_burger_generator_v5_advanced.rb
+Summary:
+- NEW: Enhanced Burger Generator V5 Advanced with center positioning
+- NEW: "Center" option added to starting corner dropdown menu
+- NEW: Advanced HTML dialog with live preview functionality
+- NEW: Navigation support while dialog is active (non-modal)
+- NEW: Separate "Preview" and "Generate Layout" buttons
+- NEW: Interactive workflow - test with preview before final generation
+- NEW: Semi-transparent preview materials for better visualization
+- NEW: Center-based pattern generation algorithm
+- NEW: Enhanced UI with modern styling and real-time pattern preview
+- NEW: Form validation and error handling
+- NEW: Clear preview functionality
+- ENHANCED: Better user experience with step-by-step workflow
+- ENHANCED: Improved console logging with mode indicators
+- PRESERVED: All existing functionality from v001
+- PRESERVED: Cookie cutter mode and multi-face support
+- PRESERVED: Automatic patty cutting functionality
+- STATUS: BROKEN - center mode only generates 5 pieces instead of filling area
+
+=== [2025-01-18 12:00] ===
+Version: v001
+Unique Tag: BURGGEN_V001_20250118_1200
+Changed Files:
+- loader.rb
+- enhanced_burger_generator_v4_1630.rb
+Summary:
+- Initial organization of BurgerGenerator extension
+- Enhanced Burger Generator V4 with multi-face cookie cutter functionality
+- Fixed extension calculation bug - extensions apply to overall bounding box only
+- Multi-face pattern generation with cookie cutter trimming
+- Automatic patty piece cutting (605mm×800mm into 300mm+300mm)
+- Advanced configuration dialog with extensions control
+- Height pattern: 800;300;800;300;100 (configurable starting height)
+- Layout positions: Above Face, Below Face, On Face
+- Starting corners: Bottom-Left, Bottom-Right, Top-Left, Top-Right
+- Thickness control with pushpull
+- Joint length and width controls
+- Material assignment
+- Comprehensive console logging
+- Unique tag injection for traceability
+
+---

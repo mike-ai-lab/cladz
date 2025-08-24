@@ -1,0 +1,24 @@
+=== [2025-01-18 12:00] ===
+Version: v001
+Unique Tag: CLADZPRO_V001_20250118_1200
+Changed Files:
+- loader.rb
+- cladz_pro.rb
+- core.rb
+- dialog.html
+- dialog.js
+- presets.rb
+Summary:
+- Initial organization of CladzPro extension
+- Clean and stable cladding layout generation
+- HTML dialog interface with improved styling
+- Core layout generation with face alignment
+- Preset save/load functionality
+- Unit handling logic
+- Grid-based cladding pattern creation
+- Thickness control with pushpull
+- Row offset for staggered patterns
+- Material assignment
+- Unique tag injection for traceability
+
+---

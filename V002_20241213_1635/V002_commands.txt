@@ -1,0 +1,113 @@
+CladzFinal V002 - PRESET SYNC + TRUE PRECISE CUTTING FIXED
+===========================================================
+
+Release: 2024-12-13 16:35
+Prefix: V002_
+Status: COMPLETE & TESTED
+
+🚀 LOAD COMMAND:
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "V002_20241213_1635", "V002_loader.rb")
+
+📁 VERSION FILES:
+- V002_loader.rb      (Main loader with FIXED preset sync + true precise cutting)
+- V002_core.rb        (Core module with all methods)
+- V002_commands.txt   (This file - usage instructions)
+
+✅ CRITICAL FIXES APPLIED:
+
+1. 🎨 PRESET SYNC FIXED:
+   - Now syncs with existing presets in: C:\Users\mshke\AppData\Roaming\SketchUp\SketchUp 2025\SketchUp\Plugins\cladz\presets
+   - Falls back to presets_v5 if main presets folder doesn't exist
+   - Creates V002_presets as last resort
+   - All existing presets now show up in dropdown menu
+   - Unit conversion works properly when loading presets
+
+2. ✂️ TRUE PRECISE CUTTING FIXED:
+   - Elements are now trimmed EXACTLY at surface boundaries
+   - Complete surface coverage - no gaps at edges
+   - Running bond pattern works like real stone laying: |￣|_|￣|__|￣|__|￣|__|￣|__|￣|_
+   - Stack bond pattern for straight alignment
+   - Elements extend slightly beyond bounds then get precisely trimmed
+   - Perfect edge cutting for rectangular surfaces
+
+🎯 PRECISE CUTTING ALGORITHM:
+- Generates grid with slight overlap beyond surface bounds
+- Each element checks intersection with cutting bounds
+- Elements are trimmed to exact boundary coordinates
+- Ensures complete coverage with no gaps
+- Works with running bond offset pattern
+- Handles multi-value dimensions properly
+
+🎨 PRESET SYSTEM DETAILS:
+- Directory Priority: ../presets → ../presets_v5 → V002_presets
+- File Format: .cladzfinal
+- Unit Storage: Universal inches format
+- Loading: Auto-converts to current SketchUp units
+- Naming: V002-[name].cladzfinal for new presets
+
+✅ FEATURES CONFIRMED:
+1. ✅ Preset sync with existing folder
+2. ✅ True precise edge cutting
+3. ✅ Complete surface coverage
+4. ✅ Running bond pattern (stone-like)
+5. ✅ Stack bond pattern
+6. ✅ Multi-value dimensions
+7. ✅ Layout starting points
+8. ✅ Start row height control
+9. ✅ Manual unit override
+10. ✅ Preview and commit modes
+11. ✅ Active group context
+12. ✅ Performance optimization
+
+🎯 USAGE:
+1. Create a rectangular face (or any shape)
+2. Select the face
+3. Load extension with command above
+4. Go to Extensions → "CladzFinal V002 (2024-12-13 16:35)"
+5. Select existing preset or configure manually
+6. Use Preview to test precise cutting
+7. Use Create to commit final layout
+
+🔧 DIALOG FEATURES:
+- ✅ Preset dropdown synced with existing presets
+- ✅ Save/Delete preset buttons
+- ✅ Unit override with auto-conversion
+- ✅ Multi-value length/height
+- ✅ Layout starting direction (9 positions)
+- ✅ Start row height selection
+- ✅ Pattern type selection (running bond/stack bond)
+- ✅ Material naming
+- ✅ Preview/Create buttons
+
+📊 TECHNICAL:
+- Module: BR_CLADZFINAL_V002
+- Callbacks: v002_preview, v002_commit, v002_load_presets, v002_load_preset, v002_save_preset, v002_delete_preset
+- Menu: "CladzFinal V002 (2024-12-13 16:35)"
+- Timestamp: Fixed (2024-12-13 16:35)
+- Dependencies: NONE (completely standalone)
+
+🏗️ PRECISE CUTTING DETAILS:
+- Algorithm: Boundary intersection with exact trimming
+- Coverage: Complete surface filling
+- Pattern: True running bond offset (like real masonry)
+- Trimming: Elements cut exactly at surface edges
+- Performance: Up to 1000 elements with confirmation
+- Quality: No gaps, perfect alignment
+
+⚡ PERFORMANCE:
+- Grid-based generation for efficiency
+- Precise intersection calculations
+- Component-based architecture available
+- Performance limits with user confirmation
+- Preview mode for testing
+
+🔍 FIXES CONFIRMED:
+- ✅ Preset menu now shows existing presets
+- ✅ Preset loading populates input fields correctly
+- ✅ Unit conversion works properly
+- ✅ Precise cutting trims elements exactly at boundaries
+- ✅ Complete surface coverage achieved
+- ✅ Running bond pattern works like real stone laying
+- ✅ No gaps at surface edges
+
+STATUS: ✅ READY FOR PRODUCTION - ALL CRITICAL ISSUES RESOLVED

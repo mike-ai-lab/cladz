@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cladz Pro [TAG: CLADZPRO_V001_20250118_1200]</title>
+  <style>
+    body { 
+      font-family: sans-serif; 
+      margin: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .input-group { 
+      margin-bottom: 15px; 
+    }
+    label { 
+      display: inline-block; 
+      width: 120px; 
+      font-weight: bold;
+      color: #555;
+    }
+    input[type="text"] {
+      width: 150px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #apply {
+      background-color: #007bff;
+      color: white;
+    }
+    #save_preset {
+      background-color: #28a745;
+      color: white;
+    }
+    #load_preset {
+      background-color: #17a2b8;
+      color: white;
+    }
+    #cancel {
+      background-color: #6c757d;
+      color: white;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+    .tag-info {
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+      margin-top: 20px;
+      padding: 8px;
+      background-color: #f8f9fa;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cladz Pro</h1>
+
+    <div class="input-group">
+      <label for="length">Length:</label>
+      <input type="text" id="length" value="60" />
+    </div>
+
+    <div class="input-group">
+      <label for="height">Height:</label>
+      <input type="text" id="height" value="30" />
+    </div>
+
+    <div class="input-group">
+      <label for="thickness">Thickness:</label>
+      <input type="text" id="thickness" value="2" />
+    </div>
+
+    <div class="input-group">
+      <label for="joint_length">Joint Length:</label>
+      <input type="text" id="joint_length" value="0.5" />
+    </div>
+
+    <div class="input-group">
+      <label for="joint_width">Joint Width:</label>
+      <input type="text" id="joint_width" value="0.5" />
+    </div>
+
+    <div class="input-group">
+      <label for="row_offset">Row Offset:</label>
+      <input type="text" id="row_offset" value="30" />
+    </div>
+
+    <div class="input-group">
+      <label for="material_name">Material Name:</label>
+      <input type="text" id="material_name" value="CladzPro" />
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button id="apply">Apply</button>
+      <button id="save_preset">Save Preset</button>
+      <button id="load_preset">Load Preset</button>
+      <button id="cancel">Cancel</button>
+    </div>
+
+    <div class="tag-info">
+      Version: v001 | Tag: CLADZPRO_V001_20250118_1200
+    </div>
+  </div>
+
+  <script src="dialog.js"></script>
+</body>
+</html>

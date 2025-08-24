@@ -1,0 +1,130 @@
+# AI_WORKSPACE_RULES.txt
+# Purpose: This file provides all instructions, structure rules, response templates, and naming standards for any AI model working in this folder.
+# All variables are placeholders and must be replaced at runtime.
+# DO NOT assume this file is referring to any specific extension or version.
+
+================================================================================
+WORKSPACE PURPOSE
+--------------------------------------------------------------------------------
+This is a structured workspace for developing multiple SketchUp extensions.
+Each extension is versioned, fully self-contained, and updated in collaboration with AI.
+
+================================================================================
+KEY PRINCIPLES
+--------------------------------------------------------------------------------
+1. Every <EXTENSION_NAME> version must be self-contained and independent.
+2. Version folder names must follow: `v001`, `v002`, etc. No labels like “final” or “ultimate”.
+3. All file dependencies (UI, loaders, icons, presets) must reside inside:  
+   `/extensions/<EXTENSION_NAME>/<VERSION_ID>/`
+4. AI models must never use symlinks or external dependencies. Always copy required files.
+5. Every update must:
+   - Update `/extensions/<EXTENSION_NAME>/changelog.txt` (see format below).
+   - Ask user to test the update in SketchUp.
+   - Add a visible and traceable `<UNIQUE_TAG>` across:
+     * SketchUp menu item
+     * Dialog title
+     * Console log when loading
+
+================================================================================
+FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+📁 cladz/
+│
+├── 📄 AI_WORKSPACE_RULES.txt           ← This file (AI behavior instructions)
+├── 📄 cladz_README.txt                 ← Human overview of all extensions
+│
+├── 📁 extensions/
+│   └── 📁 <EXTENSION_NAME>/
+│       ├── 📄 changelog.txt
+│       ├── 📁 v001/
+│       ├── 📁 v002/
+│       └── 📁 <VERSION_ID>/
+│
+└── 📁 archive/                         ← Deprecated or unsorted files
+
+================================================================================
+AI TASK RULES
+--------------------------------------------------------------------------------
+1. Scan folder structure and group files into extensions by behavior and purpose.
+2. Identify versions by examining naming and internal structure.
+3. Organize and place versions into `/extensions/<EXTENSION_NAME>/<VERSION_ID>/`
+4. Ensure each version has:
+   - A working `loader.rb`
+   - Dialogs and menus tagged with `<UNIQUE_TAG>`
+   - No missing dependencies
+5. Update `/extensions/<EXTENSION_NAME>/changelog.txt` using the format below.
+
+================================================================================
+🟩 CHANGELOG FORMAT (changelog.txt)
+--------------------------------------------------------------------------------
+=== [<YYYY-MM-DD HH:MM>] ===
+Version: <VERSION_ID>
+Unique Tag: <UNIQUE_TAG>
+Changed Files:
+- <filename_1.rb>
+- <filename_2.html>
+Summary:
+- <Short description of what changed, fixed, or was added>
+
+---
+
+================================================================================
+🟢 RESPONSE TEMPLATE FOR AI CONFIRMATION
+--------------------------------------------------------------------------------
+Use this structure when the AI completes an extension update:
+
+--- BEGIN UPDATE REPORT ---
+
+✅ <EXTENSION_NAME> version <VERSION_ID> updated successfully.
+
+🆔 Unique Identifier: <UNIQUE_TAG>  
+🔁 Update Type: [feature | fix | reorg | bugfix | cleanup | conversion]  
+📁 Folder: `/extensions/<EXTENSION_NAME>/<VERSION_ID>/`  
+📄 Updated Files:
+- <filename_1>
+- <filename_2>
+  
+📘 Summary:
+<Concise description of the major update or changes made. Mention if dialog UI was altered, if logic was refactored, if loader was fixed, etc.>
+
+📌 Action Required:
+Please open SketchUp and test the extension using the menu item labeled:
+**<MENU_LABEL>**  
+Also verify the console shows the load message with:
+**"<UNIQUE_TAG>"**
+
+Let me know if it works as expected, or if further adjustments are needed.
+
+--- END UPDATE REPORT ---
+
+================================================================================
+REQUIRED IDENTIFIERS IN SKETCHUP
+--------------------------------------------------------------------------------
+Every version update must visibly carry its `<UNIQUE_TAG>`:
+1. Menu item label (e.g., “Launch CladzPro [TAG: V003_20250718]”)
+2. Dialog box title (e.g., “CladzPro Configurator – V003_20250718”)
+3. Console `puts` when loaded (e.g., “✅ CladzPro v003 loaded — ID: V003_20250718”)
+
+This ensures:
+- Clear traceability between file updates and what loads in SketchUp
+- Zero confusion about which version is currently being tested
+
+================================================================================
+FUTURE EXTENSIONS
+--------------------------------------------------------------------------------
+New extensions can be added anytime by:
+- Creating `/extensions/<EXTENSION_NAME>/`
+- Adding version folders `/v001/`, `/v002/`, etc.
+- Including `changelog.txt` and updating `cladz_README.txt`
+
+================================================================================
+CONTACT
+--------------------------------------------------------------------------------
+Workspace Maintainer: Muhamad Shkeir  
+Location: Riyadh, Saudi Arabia  
+Role: Interior Architect | SketchUp Automation Expert  
+Directive: All AI tools must follow this file exactly to maintain project hygiene.
+
+Crucial: After reading this and understand it fully and reviewing the folder very well and understand the contents and prepare urself for starting, the ai model MUST confirm for the user with the following confirmation message "All instructions and rules are well understood and memorized, i will follow them as requested". otherwise the user will not consider the ai model (you, the reader) ready yet and mature to start working with.
+
+Good luck AI

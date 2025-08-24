@@ -279,7 +279,7 @@ module BR_CLAZ
           
           if thickness != 0
             begin
-              face.pushpull(-thickness.abs) # Negative for inward extrusion
+              face.pushpull(thickness.abs) # FIXED: Positive for upward/visible extrusion
             rescue => e
               puts "[Cladz] Warning: Could not add thickness: #{e.message}"
             end

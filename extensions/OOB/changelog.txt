@@ -1,0 +1,21 @@
+=== [2025-01-18 12:00] ===
+Version: v001
+Unique Tag: OOB_V001_20250118_1200
+Changed Files:
+- loader.rb
+- Oob.rb
+Summary:
+- Initial organization of OOB Layouts extension
+- Original OOB layout generation with advanced cladding patterns
+- Multi-unit support (mm, cm, m, inches, feet)
+- Material randomization and color variation
+- Staggered row patterns with configurable offset
+- Joint controls (length, width, depth)
+- Face-based coordinate system calculation
+- Geometric tools for face analysis
+- Layer management and organization
+- Attribute storage for pattern parameters
+- Simplified configuration dialog
+- Unique tag injection for traceability
+
+---

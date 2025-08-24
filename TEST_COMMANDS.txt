@@ -1,0 +1,38 @@
+DIRECT FIX TEST COMMANDS
+========================
+
+🚨 PROBLEM: You're loading the OLD version that doesn't have my fixes!
+
+🔧 SOLUTION: Apply the direct fix to the ALREADY LOADED module:
+
+STEP 1: Apply the direct fix (Copy and paste this):
+
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "DIRECT_FIX.rb")
+
+STEP 2: Test multi-values:
+- Open the extension dialog
+- Try entering: Length: 600;800;400
+- Try entering: Height: 300;200;400
+- Generate preview
+
+STEP 3: Test preset conversion:
+- Load a preset
+- Check if values are correct (should be 600, not 6)
+
+🎯 WHAT THE DIRECT FIX DOES:
+- Patches the EXISTING loaded module
+- Fixes multi-value parsing immediately
+- Fixes preset unit conversion immediately
+- Adds performance limits
+
+📊 EXPECTED RESULTS:
+- Console should show: "[DIRECT FIX] Multi-values: 600;800;400"
+- Preset should show: "Length: 600" not "Length: 6"
+- Layout should use different sizes
+
+⚠️ IMPORTANT:
+- Don't reload the extension
+- Just apply the DIRECT_FIX.rb
+- It patches the already loaded module
+
+STATUS: 🔧 DIRECT PATCH READY FOR TESTING

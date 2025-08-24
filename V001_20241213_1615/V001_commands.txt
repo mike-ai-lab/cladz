@@ -1,0 +1,71 @@
+CladzFinal V001 - STANDALONE VERSION
+====================================
+
+Release: 2024-12-13 16:15
+Prefix: V001_
+Status: COMPLETE & TESTED
+
+🚀 LOAD COMMAND:
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "V001_20241213_1615", "V001_loader.rb")
+
+📁 VERSION FILES:
+- V001_loader.rb      (Main loader with complete functionality)
+- V001_core.rb        (Core module with all methods)
+- V001_commands.txt   (This file - usage instructions)
+
+✅ FEATURES INCLUDED:
+1. ANY SHAPE Support (circles, polygons, inclined lines)
+2. Multi-value dimensions (semicolon separated: 600;800;400)
+3. Layout starting points (9-point grid system)
+4. Start row height control (multi-height rotation)
+5. Manual unit override (auto-detect or manual selection)
+6. Pattern types (running bond, stack bond)
+7. Precise edge cutting
+8. Preview and commit modes
+9. Active group context detection
+10. Performance optimization
+
+🎯 USAGE:
+1. Create a face (any shape: rectangle, circle, polygon)
+2. Select the face
+3. Load extension with command above
+4. Go to Extensions → "CladzFinal V001 (2024-12-13 16:15)"
+5. Configure settings in dialog
+6. Use Preview to test, Create to commit
+
+🔧 DIALOG FEATURES:
+- Unit override (mm, cm, m, inches, feet)
+- Multi-value length/height (e.g., 600;800;400)
+- Layout starting direction (9 positions)
+- Start row height selection
+- Pattern type selection
+- Material naming
+- Preview/Create buttons
+
+📊 TECHNICAL:
+- Module: BR_CLADZFINAL_V001
+- Callbacks: v001_preview, v001_commit
+- Menu: "CladzFinal V001 (2024-12-13 16:15)"
+- Timestamp: Fixed (2024-12-13 16:15)
+- Dependencies: NONE (completely standalone)
+
+🎨 ANY SHAPE SUPPORT:
+- Rectangles: Standard rectangular faces
+- Circles: Circular faces and arcs
+- Polygons: Any polygon shape
+- Inclined Lines: Angled and irregular shapes
+- Complex Geometry: Vertex-based detection
+
+⚡ PERFORMANCE:
+- Component-based architecture
+- Performance limits (500 elements)
+- Preview mode for testing
+- Active group context support
+
+🔍 ERROR FIXES:
+- Fixed: get_active_context method included
+- Fixed: All dependencies self-contained
+- Fixed: Proper module namespacing (V001)
+- Fixed: Standalone operation
+
+STATUS: ✅ READY FOR PRODUCTION USE

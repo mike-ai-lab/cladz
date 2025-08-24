@@ -1,0 +1,21 @@
+=== [2025-01-18 12:00] ===
+Version: v001
+Unique Tag: SOOBSG_V001_20250118_1200
+Changed Files:
+- loader.rb
+- simplified_oob_stone_generator.rb
+Summary:
+- Initial organization of SimplifiedOOBStoneGenerator extension
+- Stone pattern generation based on OOB logic
+- Enhanced Burger V4 style controls
+- Multi-unit support (mm, cm, m, inches, feet)
+- Configurable layout positions (Above Face, Below Face, On Face)
+- Starting positions (Bottom-Left, Bottom-Right, Top-Left, Top-Right, Center)
+- Configurable first row height (450, 300, 150)
+- Small piece removal option
+- Thickness control with pushpull
+- Joint length and width controls
+- Material assignment
+- Unique tag injection for traceability
+
+---

@@ -1,0 +1,16 @@
+COPY AND PASTE THIS COMMAND INTO SKETCHUP RUBY CONSOLE:
+
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "cladz_loader.rb")
+
+OR if the above doesn't work, try this alternative:
+
+load "C:/Users/mshke/AppData/Roaming/SketchUp/SketchUp 2025/SketchUp/Plugins/cladz/cladz_loader.rb"
+
+AFTER LOADING:
+1. Create or select a face in SketchUp
+2. Go to Extensions menu
+3. Click "CladzFinal V8 ULTIMATE"
+4. The V8 Ultimate dialog should open
+
+TO VERIFY EVERYTHING WORKS, RUN THIS COMMAND:
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "VERIFY_V8_ULTIMATE.rb")

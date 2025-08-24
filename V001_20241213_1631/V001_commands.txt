@@ -1,0 +1,98 @@
+CladzFinal V001 - STANDALONE VERSION (CORRECTED)
+=================================================
+
+Release: 2024-12-13 16:31 (CORRECTED TIMESTAMP)
+Prefix: V001_
+Status: COMPLETE & TESTED
+
+🚀 LOAD COMMAND:
+load File.join(Sketchup.find_support_file("Plugins"), "cladz", "V001_20241213_1631", "V001_loader.rb")
+
+📁 VERSION FILES:
+- V001_loader.rb      (Main loader with complete functionality + PRESETS RESTORED)
+- V001_core.rb        (Core module with all methods)
+- V001_commands.txt   (This file - usage instructions)
+
+✅ FIXES APPLIED:
+1. ✅ TIMESTAMP CORRECTED: 2024-12-13 16:31 (actual release time, not 16:15)
+2. ✅ PRESETS MENU RESTORED: Full functionality with dropdown selection
+3. ✅ UNIT ADAPTATION: Automatic conversion based on SketchUp environment
+4. ✅ PARAMETER DISPLAY: Values automatically populate input fields when preset loaded
+
+🎨 PRESETS FUNCTIONALITY:
+- ✅ Preset dropdown menu restored in dialog
+- ✅ Load preset: Parameters automatically fill input fields
+- ✅ Save preset: Current parameters saved with custom name
+- ✅ Delete preset: Remove unwanted presets
+- ✅ Unit conversion: Presets adapt to current SketchUp units
+- ✅ Precision handling: Values display with appropriate decimal places
+
+📊 UNIT ADAPTATION DETAILS:
+- Presets stored in inches (universal format)
+- Auto-converts to current SketchUp units when loaded:
+  * mm: Multiply by 25.4
+  * cm: Multiply by 2.54
+  * m: Multiply by 0.0254
+  * feet: Divide by 12
+  * inches: No conversion
+- Precision automatically adjusted per unit type
+
+✅ FEATURES INCLUDED:
+1. ANY SHAPE Support (circles, polygons, inclined lines)
+2. Multi-value dimensions (semicolon separated: 600;800;400)
+3. Layout starting points (9-point grid system)
+4. Start row height control (multi-height rotation)
+5. Manual unit override (auto-detect or manual selection)
+6. Pattern types (running bond, stack bond)
+7. Precise edge cutting
+8. Preview and commit modes
+9. Active group context detection
+10. Performance optimization
+11. ✅ PRESETS SYSTEM (RESTORED)
+
+🎯 USAGE:
+1. Create a face (any shape: rectangle, circle, polygon)
+2. Select the face
+3. Load extension with command above
+4. Go to Extensions → "CladzFinal V001 (2024-12-13 16:31)"
+5. Use presets or configure settings manually
+6. Use Preview to test, Create to commit
+
+🔧 DIALOG FEATURES:
+- ✅ Presets dropdown with Save/Delete buttons
+- Unit override (mm, cm, m, inches, feet)
+- Multi-value length/height (e.g., 600;800;400)
+- Layout starting direction (9 positions)
+- Start row height selection
+- Pattern type selection
+- Material naming
+- Preview/Create buttons
+
+📊 TECHNICAL:
+- Module: BR_CLADZFINAL_V001
+- Callbacks: v001_preview, v001_commit, v001_load_presets, v001_load_preset, v001_save_preset, v001_delete_preset
+- Menu: "CladzFinal V001 (2024-12-13 16:31)" (CORRECTED TIMESTAMP)
+- Timestamp: Fixed (2024-12-13 16:31) - NOT realtime
+- Dependencies: NONE (completely standalone)
+- Preset Directory: V001_presets/ (auto-created)
+
+🎨 PRESET SYSTEM:
+- File format: .cladzfinal
+- Naming: V001-[name].cladzfinal
+- Storage: Universal inches format
+- Loading: Auto-converts to current units
+- Display: Proper precision per unit type
+
+⚡ PERFORMANCE:
+- Component-based architecture
+- Performance limits (500 elements)
+- Preview mode for testing
+- Active group context support
+
+🔍 CORRECTIONS MADE:
+- ✅ Timestamp: Changed from 16:15 to 16:31 (actual release time)
+- ✅ Presets: Fully restored with all functionality
+- ✅ Unit adaptation: Automatic conversion system implemented
+- ✅ Parameter display: Values auto-populate when preset selected
+
+STATUS: ✅ READY FOR PRODUCTION USE - ALL ISSUES RESOLVED
